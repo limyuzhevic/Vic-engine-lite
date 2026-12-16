@@ -33,7 +33,7 @@ FPS=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of
 test "$FPS" = "30/1"
 # three.js preview: files, CDN importmap, orbit, exported scene
 test -f preview/index.html && test -f preview/preview.js
-grep -q "three@0.160.0" preview/index.html
+grep -q "vendor/three.module.js" preview/index.html
 grep -q "OrbitControls" preview/preview.js
 ./build/vic-lite preview examples/jump-demo.json >/dev/null
 python3 -m json.tool preview/scene.json >/dev/null
@@ -200,4 +200,37 @@ for name in need:
     assert t['ai']['can_extend'] is True
 print(f'templates ok: {len(need)} built-in, {verified}/{total} Roblox items OpenCloud-verified')
 PYEOF
+
+# vicbots: SKILL.md + InspectorBot/FixBot/SummaryBot
+test -f SKILL.md && test -f .claude/skills/vic-engine-lite/SKILL.md
+test -f vicbots/vicbots.hpp && test -f vicbots/vicbots.cpp && test -f vicbots/README.md
+grep -q "vicbots" CMakeLists.txt && grep -q "vicbots" src/main.cpp
+grep -q "Golden rules" SKILL.md && grep -q "vicfet" SKILL.md && grep -q "container" SKILL.md
+./build/vic-lite vicbots summary > /tmp/vic-summary.txt
+grep -q "SummaryBot" /tmp/vic-summary.txt && grep -q "secret_agent" /tmp/vic-summary.txt
+./build/vic-lite vicbots summary --json > /tmp/vic-summary.json
+python3 -c "import json;d=json.load(open('/tmp/vic-summary.json'));assert d['templates']>=16 and d['cast']>=35"
+./build/vic-lite vicbots check > /tmp/vic-check.txt
+grep -q "InspectorBot" /tmp/vic-check.txt
+# fixture: trailing-comma JSON + typo cast/action + speaker not in cast -> FixBot repairs
+FIX=$(mktemp -d)
+mkdir -p "$FIX/examples" "$FIX/characters" "$FIX/templates" "$FIX/library/characters"
+cp characters/core-cast.json characters/cast.json "$FIX/characters/"
+cp templates/school.json templates/schema.json "$FIX/templates/"
+printf '{"title":"t","template":"schol","cast":["techer"],"lines":[{"speaker":"vic","text":"hi","action":"jup"},]}' > "$FIX/examples/broken.json"
+./build/vic-lite vicbots check --root "$FIX" > /tmp/vic-fix-check.txt || true
+grep -q "bad-json" /tmp/vic-fix-check.txt
+./build/vic-lite vicbots fix --root "$FIX" > /tmp/vic-fix.txt || true
+grep -q "FixBot applied" /tmp/vic-fix.txt
+python3 - <<PYEOF
+import json
+d=json.load(open("$FIX/examples/broken.json"))
+assert d["template"]=="school", d
+assert "teacher" in d["cast"] and "vic" in d["cast"], d
+assert d["lines"][0]["action"]=="jump", d
+print("vicbots fixture fix ok")
+PYEOF
+rm -rf "$FIX"
+echo "vicbots ok"
+
 echo "ALL TESTS PASSED"

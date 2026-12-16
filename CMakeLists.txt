@@ -15,7 +15,8 @@ add_executable(vic-lite
   engine/r6.cpp
   engine/accessories.cpp
   engine/templates.cpp
-  vicfet/vicfet.cpp)
+  vicfet/vicfet.cpp
+  vicbots/vicbots.cpp)
 target_compile_options(vic-lite PRIVATE -O3 -Wall)
 find_package(Threads REQUIRED)
 find_package(PNG REQUIRED)

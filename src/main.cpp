@@ -5,6 +5,7 @@
 #include "../engine/viccpp.hpp"
 #include "../engine/templates.hpp"
 #include "../vicfet/vicfet.hpp"
+#include "../vicbots/vicbots.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -32,6 +33,7 @@ int main(int argc, char** argv) {
       "  vic-lite template <name>                 show + validate a template\n"
       "  vic-lite create-template <name> \"<desc>\" [--force]  AI-create + save template\n"
       "  vic-lite templates-sheet [--out f.png]   contact sheet of all templates\n"
+      "  vic-lite vicbots check|fix|summary [--root dir] [--json]  tiny helper bots\n"
       "Voice: blip synth built in. Kokoro/Edge optional: generate wav externally, mux with ffmpeg.\n";
     return 0;
   }
@@ -111,6 +113,9 @@ int main(int argc, char** argv) {
         if (args[i] == "--out") out = args[i + 1];
       return viclite::templates::sheetCmd(out);
     }
+    if (args[0] == "vicbots")
+      return viclite::vicbots::vicbotsCmd(
+          std::vector<std::string>(args.begin() + 1, args.end()));
     if (args[0] == "preview" && args.size() >= 2) {
       std::string out = "preview/scene.json";
       for (size_t i = 2; i + 1 < args.size(); i++)

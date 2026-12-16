@@ -189,3 +189,15 @@ template JSON; VicCpp renders the matching procedural props (buildings with
 windows/signs, zebra crossings, cars, palms, rockets, snowmen, volcano…).
 The AI can create more templates later with `create-template` — saved to
 `library/templates/`, validated, and reused forever.
+
+## 🤖 vicbots + SKILL.md (AI helpers)
+**AI? Read [`SKILL.md`](SKILL.md) first** — it teaches the whole kit
+(engine/VicCpp, templates, vicfet, container, avatars, customization,
+logic, workflow, rules). Also in `.claude/skills/vic-engine-lite/`.
+Lightweight C++ helper bots in `vicbots/` so a smaller AI doesn't burn
+context reading the repo:
+```sh
+./build/vic-lite vicbots summary   # 🧾 tiny context summary to paste to an AI
+./build/vic-lite vicbots check     # 🔍 InspectorBot: missing assets, bad JSON, broken refs
+./build/vic-lite vicbots fix       # 🛠️ FixBot: auto-fix safe ones (typos, trailing commas, cast, chmod)
+```

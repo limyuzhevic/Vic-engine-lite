@@ -12,6 +12,7 @@
 #include "viccpp.hpp"
 #include <algorithm>
 #include <cctype>
+#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -48,10 +49,27 @@ Value arrVal() { Value v; v.type = Value::Arr; return v; }
 
 // Run curl with a config fed on stdin (secrets/URLs never touch argv).
 // Returns stdout; exit code via `code` when given.
+// Escape a value for a curl -K config line: quotes/backslash/newlines in a
+// URL, path or key must not inject extra config options.
+std::string cfgEsc(const std::string& v) {
+  std::string o;
+  for (char c : v) {
+    if (c == '"' || c == '\\') o += '\\';
+    if (c == '\n' || c == '\r') continue;
+    o += c;
+  }
+  return o;
+}
 std::string curlConfig(const std::string& config, int* code = nullptr) {
+  std::signal(SIGPIPE, SIG_IGN);  // curl missing/dying must not kill us
   int inPipe[2], outPipe[2];
   if (pipe(inPipe) || pipe(outPipe)) return "";
   pid_t pid = fork();
+  if (pid < 0) {
+    close(inPipe[0]); close(inPipe[1]); close(outPipe[0]); close(outPipe[1]);
+    if (code) *code = -1;
+    return "";
+  }
   if (pid == 0) {
     dup2(inPipe[0], 0);
     dup2(outPipe[1], 1);
@@ -76,13 +94,11 @@ std::string curlConfig(const std::string& config, int* code = nullptr) {
   return out;
 }
 std::string httpGet(const std::string& url) {
-  return curlConfig("url = \"" + url + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite\"\n");
+  return curlConfig("url = \"" + cfgEsc(url) + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite\"\n");
 }
 std::string httpPostJson(const std::string& url, const std::string& body) {
-  std::string esc;
-  for (char c : body) { if (c == '"' || c == '\\') esc += '\\'; esc += c; }
-  return curlConfig("url = \"" + url + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite\"\n"
-                    "header = \"Content-Type: application/json\"\ndata = \"" + esc + "\"\n");
+  return curlConfig("url = \"" + cfgEsc(url) + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite\"\n"
+                    "header = \"Content-Type: application/json\"\ndata = \"" + cfgEsc(body) + "\"\n");
 }
 
 // ---------- Open Cloud key (never printed) ----------
@@ -121,7 +137,7 @@ long long openCloudDownload(const std::string& key, long long assetId, const fs:
   std::string resp = curlConfig(
       "url = \"https://apis.roblox.com/asset-delivery-api/v1/assetId/" +
       std::to_string(assetId) + "\"\nmax-time = 30\nuser-agent = \"vic-engine-lite\"\n"
-      "header = \"Accept: application/json\"\nheader = \"x-api-key: " + key + "\"\n");
+      "header = \"Accept: application/json\"\nheader = \"x-api-key: " + cfgEsc(key) + "\"\n");
   if (resp.empty()) return 0;
   Value v;
   try { v = vjson::parse(resp); } catch (...) { return 0; }
@@ -129,12 +145,11 @@ long long openCloudDownload(const std::string& key, long long assetId, const fs:
   if (loc.empty() && !v.at("locations").arr.empty())
     loc = v.at("locations").arr[0].at("location").s();
   if (loc.empty()) return 0;
-  std::string esc;
-  for (char c : loc) { if (c == '"' || c == '\\') esc += '\\'; esc += c; }
+  std::string esc = cfgEsc(loc);
   fs::create_directories(dest.parent_path());
   fs::path tmp = dest.string() + ".tmp";
   int code = -1;
-  curlConfig("url = \"" + esc + "\"\nmax-time = 60\noutput = \"" + tmp.string() + "\"\n", &code);
+  curlConfig("url = \"" + esc + "\"\nmax-time = 60\noutput = \"" + cfgEsc(tmp.string()) + "\"\n", &code);
   std::error_code ec;
   auto size = fs::file_size(tmp, ec);
   if (code != 0 || ec || size == 0) { fs::remove(tmp, ec); return 0; }
@@ -210,8 +225,11 @@ std::string color3(const Value& avatar, const char* key, const std::string& dflt
 bool writePng(const std::string& path, int w, int h, const std::vector<unsigned char>& rgb) {
   fs::path parent = fs::path(path).parent_path();
   if (!parent.empty()) fs::create_directories(parent);
+  std::string quoted = "'";
+  for (char c : path) { if (c == '\'') quoted += "'\\''"; else quoted += c; }
+  quoted += "'";
   std::string cmd = "ffmpeg -y -f rawvideo -pix_fmt rgb24 -s " + std::to_string(w) + "x" +
-                    std::to_string(h) + " -i - -frames:v 1 '" + path + "' 2>/dev/null";
+                    std::to_string(h) + " -i - -frames:v 1 " + quoted + " 2>/dev/null";
   FILE* ff = popen(cmd.c_str(), "w");
   if (!ff) return false;
   fwrite(rgb.data(), 1, rgb.size(), ff);

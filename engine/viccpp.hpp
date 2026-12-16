@@ -35,20 +35,24 @@ struct Stats {
 // cached static-set geometry across frames (one instance per render job).
 class Renderer {
  public:
-  explicit Renderer(Quality q = Quality::Balanced, int threads = 0);
+  explicit Renderer(Quality q = Quality::Balanced, int threads = 0,
+                    OutputConfig out = OutputConfig());
   ~Renderer();
   Renderer(const Renderer&) = delete;
   Renderer& operator=(const Renderer&) = delete;
 
-  // Render one frame of `script` at time t (540x960 RGB, 30fps pipeline).
+  // Render one frame of `script` at time t, native output size
+  // (default 540x960; 1080x1920 full-screen via OutputConfig).
   Canvas frame(const Value& script, double t);
   const Stats& stats() const { return stats_; }
   Quality quality() const { return quality_; }
+  const OutputConfig& output() const { return out_; }
 
  private:
   struct Impl;
   Impl* impl_;
   Quality quality_;
+  OutputConfig out_;
   Stats stats_;
 };
 

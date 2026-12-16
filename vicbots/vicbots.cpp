@@ -309,8 +309,9 @@ void checkCharacters(Ctx& c) {
     }
 }
 
-void checkAction(Ctx& c, const std::string& path, const std::string& type,
+void checkAction(Ctx& c, const std::string& path, const std::string& rawType,
                  const std::string& who, const std::set<std::string>& cast) {
+  std::string type = normalizeAction(rawType);  // Jump/hop/run are valid
   if (!type.empty() && !actionKinds().count(type)) {
     std::string fix = closeMatch(type, actionKinds());
     c.add("error", "broken-ref", path,
@@ -318,7 +319,8 @@ void checkAction(Ctx& c, const std::string& path, const std::string& type,
               (fix.empty() ? "" : " (did you mean \"" + fix + "\"?)"),
           !fix.empty());
   }
-  if (!who.empty() && who != "speaker" && who != "all" && who != "others" &&
+  if (!who.empty() && who != "speaker" && who != "self" && who != "all" &&
+      who != "everyone" && who != "others" &&
       !cast.count(normName(who)))
     c.add("error", "broken-ref", path,
           "action who \"" + who + "\" is not in the cast");
@@ -456,12 +458,15 @@ bool fixScript(const fs::path& p, Ctx& c) {
   };
   for (auto& l : s.obj["lines"].arr) {
     addToCast(l.at("speaker").s());
-    fixAction(l.obj["action"]);
-    for (auto& a : l.obj["actions"].arr) fixAction(a.obj["type"]);
-    for (auto& [who, act] : l.obj["react"].obj) {
-      addToCast(who);
-      fixAction(act);
-    }
+    if (l.has("action")) fixAction(l.obj["action"]);
+    if (l.has("actions"))
+      for (auto& a : l.obj["actions"].arr)
+        if (a.has("type")) fixAction(a.obj["type"]);
+    if (l.has("react"))
+      for (auto& [who, act] : l.obj["react"].obj) {
+        addToCast(who);
+        fixAction(act);
+      }
   }
   if (changed) writeFile(p, toJsonPretty(s) + "\n");
   return changed;
@@ -510,7 +515,10 @@ int applyFixes(Ctx& c) {
   for (auto* need : {"keys.env", "library/assets/", "library/accessories/",
                      "build/", "out/"})
     if (gi.find(need) == std::string::npos) add += std::string(need) + "\n";
-  if (!add.empty() && writeFile(R / ".gitignore", gi + add)) fixed++;
+  if (!add.empty()) {
+    std::string sep = (!gi.empty() && gi.back() != '\n') ? "\n" : "";
+    if (writeFile(R / ".gitignore", gi + sep + add)) fixed++;
+  }
   // Bad JSON: trailing commas / BOM only, and only if the result parses.
   for (auto* d : {"templates", "library/templates", "sets", "library/sets",
                   "examples", "characters", "library/characters",
@@ -692,6 +700,13 @@ int vicbotsCmd(const std::vector<std::string>& args) {
     if (args[i] == "--json") json = true;
     else if (args[i] == "--root" && i + 1 < args.size()) root = args[++i];
     else if (args[i].rfind("--root=", 0) == 0) root = args[i].substr(7);
+    else { std::cerr << "vicbots: unknown option " << args[i] << "\n"; return 1; }
+  }
+  std::error_code ec;
+  if (!fs::is_directory(root, ec)) {
+    std::cerr << "vicbots: root is not a directory: " << root
+              << " (run from the repo root, or pass --root <repo>)\n";
+    return 1;
   }
   if (mode == "check") return checkCmd(root, json);
   if (mode == "fix") return fixCmd(root, json);

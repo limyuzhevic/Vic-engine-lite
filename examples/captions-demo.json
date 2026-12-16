@@ -1,0 +1,9 @@
+{"title":"Saying BANANA makes everyone JUMP!","set":"town-square","fullscreen":true,
+ "captions":{"style":"vic","highlight":"#ffe600","position":"lower","words_per_chunk":4},
+ "cast":["vic","mia","mayor","pizza_guy"],
+ "lines":[
+  {"action":"wave","speaker":"vic","text":"In this town, saying banana makes everyone jump!"},
+  {"action":"point","react":{"pizza_guy":"fall"},"speaker":"mayor","text":"Nobody say banana!"},
+  {"action":"spin","speaker":"mia","text":"Banana!"},
+  {"action":"dance","react":{"mayor":"sit","mia":"wave"},"speaker":"vic","text":"Best rule ever, banana!"}],
+ "rule":{"action":"jump","trigger_word":"banana","who":"all"}}

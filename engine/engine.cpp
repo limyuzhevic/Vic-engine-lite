@@ -12,8 +12,27 @@
 namespace viclite {
 int renderCmd(const std::string& scriptPath,const std::string& out,int fps,
               const std::string& quality,int threads,const std::string& renderer,
-              const VoiceOpts& voice){
+              const VoiceOpts& voice,const OutputConfig& outputIn){
   Value script=vjson::parse(readFile(scriptPath));
+  // Resolution: CLI > script "fullscreen"/"resolution"/"width"+"height".
+  OutputConfig output=outputIn;
+  bool cliSize = output.width!=W || output.height!=H;
+  if(!cliSize){
+    if(script.at("fullscreen").b){ output.width=1080; output.height=1920; }
+    const Value& res=script.at("resolution");
+    if(res.type==Value::Arr && res.arr.size()>=2){
+      output.width=(int)res.arr[0].n(); output.height=(int)res.arr[1].n();
+    } else if(res.type==Value::Str){
+      int w=0,h=0; if(std::sscanf(res.s().c_str(),"%dx%d",&w,&h)==2){ output.width=w; output.height=h; }
+    }
+    if(script.has("width")) output.width=(int)script.at("width").n(output.width);
+    if(script.has("height")) output.height=(int)script.at("height").n(output.height);
+  }
+  if(output.width<180||output.width>2160||output.height<320||output.height>3840||
+     output.width%2||output.height%2){
+    std::cerr<<"resolution must be even, 180x320..2160x3840 (got "
+             <<output.width<<"x"<<output.height<<")\n"; return 1;
+  }
   fs::create_directories(fs::path(out).parent_path().empty()?".":fs::path(out).parent_path());
   std::string wav=out+".wav";
   if(voice.mode=="kokoro"){
@@ -22,15 +41,15 @@ int renderCmd(const std::string& scriptPath,const std::string& out,int fps,
       writeBlipWav(script,wav);
     }
   } else writeBlipWav(script,wav);
-  std::string cmd="ffmpeg -y -f rawvideo -pix_fmt rgb24 -s "+std::to_string(W)+"x"+std::to_string(H)+
-    " -r "+std::to_string(fps)+" -i - -i '"+wav+"' -c:v libx264 -pix_fmt yuv420p -crf 20 -preset veryfast -c:a aac -shortest '"+out+"' 2>/dev/null";
+  std::string cmd="ffmpeg -y -f rawvideo -pix_fmt rgb24 -s "+std::to_string(output.width)+"x"+std::to_string(output.height)+
+    " -r "+std::to_string(fps)+" -i - -i '"+wav+"' -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 19 -preset veryfast -c:a aac -shortest -movflags +faststart '"+out+"' 2>/dev/null";
   FILE* ff=popen(cmd.c_str(),"w"); if(!ff){std::cerr<<"ffmpeg not found\n";return 1;}
   int frames=(int)(totalDur(script)*fps);
   auto rt0=std::chrono::steady_clock::now();
   if(renderer=="old"){
-    for(int f=0;f<frames;f++){ Canvas cv=frame(script,(double)f/fps); fwrite(cv.buf.data(),1,cv.buf.size(),ff); }
+    for(int f=0;f<frames;f++){ Canvas cv=frame(script,(double)f/fps,output); fwrite(cv.buf.data(),1,cv.buf.size(),ff); }
   } else {  // VicCpp core render engine (default)
-    viccpp::Renderer r(viccpp::parseQuality(quality),threads);
+    viccpp::Renderer r(viccpp::parseQuality(quality),threads,output);
     for(int f=0;f<frames;f++){ Canvas cv=r.frame(script,(double)f/fps); fwrite(cv.buf.data(),1,cv.buf.size(),ff); }
     std::cout<<"⚙️ VicCpp "<<viccpp::qualityName(r.quality())<<", "<<r.stats().threads
              <<" threads, "<<r.stats().ssaa<<"x SSAA, "<<r.stats().trisDrawn<<" tris/frame\n";
@@ -39,7 +58,9 @@ int renderCmd(const std::string& scriptPath,const std::string& out,int fps,
   std::cout<<"⏱️ rendered in "<<renderSec<<"s\n";
   int code=pclose(ff);
   if(code!=0){std::cerr<<"ffmpeg failed\n";return 1;}
-  std::cout<<"✅ "<<out<<" "<<totalDur(script)<<"s "<<frames<<" frames @ "<<fps<<"fps\n"; return 0;
+  std::cout<<"✅ "<<out<<" "<<totalDur(script)<<"s "<<frames<<" frames @ "<<fps
+           <<"fps "<<output.width<<"x"<<output.height
+           <<" full-screen, captions burned in\n"; return 0;
 }
 int createCmd(const std::string& kind,const std::string& name,const std::string& desc){
   std::string low=desc; for(auto&c:low)c=std::tolower((unsigned char)c);

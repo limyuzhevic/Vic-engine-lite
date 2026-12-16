@@ -10,6 +10,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstdio>
 
 int main(int argc, char** argv) {
   std::vector<std::string> args(argv + 1, argv + argc);
@@ -18,6 +19,8 @@ int main(int argc, char** argv) {
       "  vic-lite render <script.json> [--out out.mp4] [--fps 30]\n"
       "      [--quality fast|balanced|high|ultra] [--threads N] [--renderer viccpp|old]\n"
       "      [--voice kokoro|blip] [--voice-name af_heart] [--voice-speed 1.15] [--voice-pitch 1.18]\n"
+      "      [--fullscreen | --1080 | --resolution 1080x1920]  full-screen 9:16 fill, native res\n"
+      "      [--captions vic|karaoke|bold|minimal|off]  burned-in word-highlight captions\n"
       "  vic-lite voice check|say \"<text>\" [out.wav]  Kokoro high-pitch voice (voice/)\n"
       "  vic-lite bench <script.json> [--frames 90]  VicCpp vs old renderer\n"
       "  vic-lite create <character|creature|set> <name> \"<description>\"\n"
@@ -44,8 +47,13 @@ int main(int argc, char** argv) {
     if (args[0] == "render") {
       std::string out = "out/video.mp4", quality = "balanced", renderer = "viccpp";
       viclite::VoiceOpts voice;
+      viclite::OutputConfig output;
       int fps = viclite::FPS, threads = 0;
-      for (size_t i = 2; i + 1 < args.size(); i++) {
+      for (size_t i = 2; i < args.size(); i++) {
+        if (args[i] == "--fullscreen" || args[i] == "--1080") {
+          output.width = 1080; output.height = 1920; continue;
+        }
+        if (i + 1 >= args.size()) break;
         if (args[i] == "--out") out = args[i + 1];
         if (args[i] == "--fps") fps = std::stoi(args[i + 1]);
         if (args[i] == "--quality") quality = args[i + 1];
@@ -55,9 +63,17 @@ int main(int argc, char** argv) {
         if (args[i] == "--voice-name") voice.name = args[i + 1];
         if (args[i] == "--voice-speed") voice.speed = std::stod(args[i + 1]);
         if (args[i] == "--voice-pitch") voice.pitch = std::stod(args[i + 1]);
+        if (args[i] == "--captions") output.captionPreset = args[i + 1];
+        if (args[i] == "--resolution" || args[i] == "--size") {
+          int w = 0, h = 0;
+          if (std::sscanf(args[i + 1].c_str(), "%dx%d", &w, &h) != 2) {
+            std::cerr << "resolution must look like 1080x1920\n"; return 1;
+          }
+          output.width = w; output.height = h;
+        }
       }
       if (fps < 1 || fps > 120) { std::cerr << "fps must be 1-120\n"; return 1; }
-      return viclite::renderCmd(args[1], out, fps, quality, threads, renderer, voice);
+      return viclite::renderCmd(args[1], out, fps, quality, threads, renderer, voice, output);
     }
     if (args[0] == "voice" && args.size() >= 2)
       return viclite::voiceCmd(args[1], args.size() >= 3 ? args[2] : "",

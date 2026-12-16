@@ -2,11 +2,15 @@
 
 Fast Roblox R6 story Shorts. **Completely C++17** — no Blender, no Node, no Python runtime.
 Software 3D renderer → ffmpeg pipe. Vendored header-only JSON parser.
-**Videos render at 30fps by default** (`--fps N` to override).
+**Videos render at 30fps by default** (`--fps N` to override), full-screen
+9:16 with **burned-in word-highlight captions** (`--fullscreen` = native
+1080×1920).
 
 ## Engine layout (`engine/`)
 - `engine/core.*` — config (540×960, 30fps), colour, script/set/cast loading, timing
-- `engine/renderer.*` — software 3D renderer, R6 characters, props, captions, scene frame
+- `engine/renderer.*` — software 3D renderer, R6 characters, props, scene frame
+- `engine/captions.*` — Vic Captions: burned-in chunked captions, spoken-word
+  highlight, outline + backing pill, Shorts safe area, hook title
 - `engine/animation.*` — time-based poses (bob/arm swing/face), camera sway
 - `engine/logic.*` — story logic: jump/walk/fall/spin/wave/sit/dance/shake/point/grow,
   per-line actions, reactions, rule triggers (see below)
@@ -51,6 +55,20 @@ sh voice/setup.sh
 ./build/vic-lite render examples/demo.json --voice blip               # old blip synth
 ```
 Without setup, renders fall back to blips with a warning. See `voice/README.md`.
+
+## 📺 Full-screen + burned-in captions
+The scene fills the whole 9:16 frame (no letterbox, no caption bar) and
+captions are **burned into the video** — chunked phrases with the spoken
+word highlighted, thick outline, backing pill, speaker chip, and a safe
+area clear of Shorts/TikTok bottom UI. Native resolution, not an upscale:
+```sh
+./build/vic-lite render examples/captions-demo.json --fullscreen --out out/demo.mp4
+./build/vic-lite render myscript.json --resolution 1080x1920 --captions karaoke
+./build/vic-lite render myscript.json --captions bold   # vic|karaoke|bold|minimal|off
+```
+Script control: `"fullscreen": true`, `"resolution": [1080, 1920]`, and
+`"captions": {"style": "vic", "highlight": "#ffe600", "position": "lower",
+"words_per_chunk": 4, "scale": 1.0}` (position: lower|center|bottom).
 
 ## 🧍 Avatars (Roblox Open Cloud)
 Full R6 cast matching the reference sheet — all **33 sheet characters**

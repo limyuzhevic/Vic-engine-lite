@@ -1,7 +1,7 @@
 # Vic Engine Lite — AI Skill Guide ⭐ READ THIS FIRST
 
 You are working in **Vic Engine Lite**: a from-scratch **C++17** engine that
-renders Roblox R6 story Shorts (540×960, **30fps**) with its own software
+renders Roblox R6 story Shorts (540×960 or native 1080×1920 full-screen, **30fps**) with its own software
 renderer (**VicCpp**). No Blender, no Node, no Python runtime. This file
 teaches you the whole kit so you can make videos and extend it correctly.
 
@@ -53,6 +53,14 @@ ffprobe -v error -show_entries stream=width,height,r_frame_rate -of csv=p=0 out/
 Quality presets: `fast` (no shadows) · `balanced` (default) · `high`
 (2× SSAA, soft shadows — use for finals) · `ultra` (high + ground studs).
 `--threads N`, `--renderer old` (legacy painter, fallback only).
+**Full-screen + captions:** `--fullscreen` (native 1080×1920, scene fills
+every edge, no letterbox/caption bar) or `--resolution 1080x1920`.
+Captions are burned into the frames by `engine/captions.*` (chunked
+phrases, spoken-word highlight, outline, backing pill, safe area):
+`--captions vic|karaoke|bold|minimal|off`, or in the script
+`"fullscreen": true, "captions": {"style":"vic","highlight":"#ffe600",
+"position":"lower","words_per_chunk":4}`. Never add a subtitle sidecar
+or a black caption bar — captions belong in the video.
 `./build/vic-lite bench examples/jump-demo.json --frames 90` benchmarks VicCpp.
 
 Voice is Kokoro TTS high-pitch af_heart (voice/, `sh voice/setup.sh` once;
@@ -93,6 +101,8 @@ Title states the rule. Keep lines short — captions must be readable.
 - Actions: `jump walk fall spin wave sit dance shake point grow shrink`
   (aliases: hop/bounce→jump, trip→fall, turn→spin, run→walk, hello→wave).
 - Speaker/react names **must be in `cast`** (vicbots check catches this).
+- `fullscreen` (bool), `resolution` ([w,h] or "1080x1920"), `captions`
+  (style string, false, or object — see full-screen note above).
 
 ## 4. Cast / avatars (real Roblox R6)
 
@@ -274,3 +284,33 @@ Commit text files only — never `library/` cache, `build/`, `out/`,
 new Release zip + updated SHA in `setup_assets.py`. Update README + this
 SKILL.md when you add commands/features. Keep R6/accessory credits.
 Discord: https://discord.gg/Vt2Gv4EPs
+
+## Directing playbook (learned from roblox-shorts v3.8, adapted — not its engine)
+- **Pace:** ~1 shot/second, typical shot 1.0-1.4s, never hold framing >2.5s
+  except final payoff. Cut on phrases/words, not sentences: a 3s line gets
+  2-3 sub-shots (wide -> close -> insert/reaction). First 3s: 2-3 changes,
+  show the rule happening on a person, never an empty set.
+- **Every shot:** something visibly happens (verb), one clear subject big on
+  phone, a reason for the framing. "Stands and talks" is not a shot.
+- **Camera:** vary distance/height/side every cut, never two wides in a row;
+  slow push-in on ~half the shots; close-up = head ~half frame width, face in
+  upper half clear of captions; low angle = big/scary/power, top-down =
+  small/lost/papers; falling/flying = camera still+wide so they cross frame.
+- **Acting/faces:** nobody frozen — idle breathe/look, talk gestures, pop
+  squash on cut-in, reaction face on the key word, build neutral->oh->scared
+  ->scream (don't open biggest). Falls/jumps are one continuous arc across
+  cuts, land with squash+bounce+reaction.
+- **Places:** new place every 2-4 lines / 5-8s, first shot wider, places
+  dressed full (6-10 belonging props + sign naming it), last line may return
+  to first place (loop). Colour mood carries story (night/danger/memory).
+- **Things carry story:** named object is in frame when named; punch word
+  gets literal insert proof; signs/cards carry facts (rule, number, name).
+- **Captions:** 1-3 words at a time (default chunk 3), key/rule word
+  highlighted yellow every time, faces out of caption band, counted numbers
+  big. One caption style per video.
+- **Sound:** voice + music from frame 1, music well under voice; one SFX per
+  visible event on its frame, never louder than voice, min 0.18s apart.
+- **Script shape:** line 1 = whole premise as fact; 2-3 quick proofs;
+  escalating encounters (scale/authority/count); list of three = 3 tightening
+  shots; twist reuses premise; end on twist or comment question. Sentences
+  3-10 words, ~4 words/sec, no pause >0.15s. Followable with sound off.

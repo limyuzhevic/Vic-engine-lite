@@ -36,11 +36,16 @@ def load_tts():
 
 def line_samples(tts, text, voice, speed):
     import numpy as np
+    if not text.strip():  # Kokoro errors on empty text: a silent slot instead
+        return np.zeros(0, dtype=np.float32), 24000
     os.makedirs(CACHE, exist_ok=True)
     key = hashlib.sha256(f"{voice}|{speed}|{text}".encode()).hexdigest()[:24]
     cached = os.path.join(CACHE, key + ".npy")
     if os.path.exists(cached):
-        return np.load(cached), 24000
+        try:
+            return np.load(cached), 24000
+        except Exception:
+            pass  # corrupt cache entry: regenerate below
     samples, sr = tts.create(text, voice=voice, speed=float(speed), lang="en-us")
     samples = np.asarray(samples, dtype=np.float32)
     np.save(cached, samples)
@@ -67,6 +72,10 @@ def main():
     ap.add_argument("--timing")
     ap.add_argument("--say", action="store_true", help="script arg is literal text")
     a = ap.parse_args()
+    if a.speed <= 0 or a.pitch <= 0:
+        ap.error("--speed and --pitch must be > 0")
+    out_dir = os.path.dirname(os.path.abspath(a.out))
+    os.makedirs(out_dir, exist_ok=True)
 
     import numpy as np, soundfile as sf
     tts = load_tts()
@@ -98,9 +107,10 @@ def main():
     sf.write(a.out, audio, sr)
     pitch_up(a.out, a.pitch)
     if a.timing:
-        json.dump({"voice": a.voice, "speed": a.speed, "pitch": a.pitch,
-                   "sample_rate": sr, "total": round(acc + 0.6, 3),
-                   "lines": timing}, open(a.timing, "w"), indent=1)
+        with open(a.timing, "w") as f:
+            json.dump({"voice": a.voice, "speed": a.speed, "pitch": a.pitch,
+                       "sample_rate": sr, "total": round(acc + 0.6, 3),
+                       "lines": timing}, f, indent=1)
     print(f"🎙️ Kokoro {a.voice} speed={a.speed} pitch=x{a.pitch}: "
           f"{len(timing)} line(s), {acc + 0.6:.2f}s -> {a.out}")
 

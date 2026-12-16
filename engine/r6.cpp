@@ -13,7 +13,9 @@ TexPtr loadPng(const std::string& path) {
   unsigned char head[8];
   if (std::fread(head, 1, 8, f) != 8 || png_sig_cmp(head, 0, 8)) { std::fclose(f); return nullptr; }
   png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+  if (!png) { std::fclose(f); return nullptr; }
   png_infop info = png_create_info_struct(png);
+  if (!info) { png_destroy_read_struct(&png, nullptr, nullptr); std::fclose(f); return nullptr; }
   if (setjmp(png_jmpbuf(png))) { png_destroy_read_struct(&png, &info, nullptr); std::fclose(f); return nullptr; }
   png_init_io(png, f);
   png_set_sig_bytes(png, 8);
@@ -21,6 +23,9 @@ TexPtr loadPng(const std::string& path) {
   auto tex = std::make_shared<Texture>();
   tex->w = (int)png_get_image_width(png, info);
   tex->h = (int)png_get_image_height(png, info);
+  if (tex->w < 1 || tex->h < 1 || tex->w > 8192 || tex->h > 8192) {
+    png_destroy_read_struct(&png, &info, nullptr); std::fclose(f); return nullptr;
+  }
   png_byte color = png_get_color_type(png, info), depth = png_get_bit_depth(png, info);
   if (depth == 16) png_set_strip_16(png);
   if (color == PNG_COLOR_TYPE_PALETTE) png_set_palette_to_rgb(png);
@@ -82,6 +87,7 @@ TexPtr libraryTexture(const std::string& relPath) {
 // Classic Roblox smile face: two vertical oval eyes + smile arc, black on
 // transparent (decal over skin). Speaking = open oval mouth.
 TexPtr classicFaceTexture(bool speaking) {
+  std::lock_guard<std::mutex> lk(cacheMu());  // render threads may race here
   static TexPtr smile, talk;
   TexPtr& slot = speaking ? talk : smile;
   if (slot) return slot;

@@ -6,6 +6,7 @@ add_executable(vic-lite
   src/main.cpp
   engine/core.cpp
   engine/renderer.cpp
+  engine/captions.cpp
   engine/animation.cpp
   engine/logic.cpp
   engine/audio.cpp

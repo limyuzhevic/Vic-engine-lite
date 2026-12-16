@@ -40,8 +40,11 @@ bool isHex(const std::string& s) {
 bool writePng(const std::string& path, int w, int h, const std::vector<unsigned char>& rgb) {
   fs::path parent = fs::path(path).parent_path();
   if (!parent.empty()) fs::create_directories(parent);
+  std::string quoted = "'";
+  for (char c : path) { if (c == '\'') quoted += "'\\''"; else quoted += c; }
+  quoted += "'";
   std::string cmd = "ffmpeg -y -f rawvideo -pix_fmt rgb24 -s " + std::to_string(w) + "x" +
-                    std::to_string(h) + " -i - -frames:v 1 '" + path + "' 2>/dev/null";
+                    std::to_string(h) + " -i - -frames:v 1 " + quoted + " 2>/dev/null";
   FILE* ff = popen(cmd.c_str(), "w");
   if (!ff) return false;
   fwrite(rgb.data(), 1, rgb.size(), ff);
@@ -316,6 +319,7 @@ int createCmd(const std::string& rawName, const std::string& desc, bool force) {
   }
   std::ofstream o(file);
   o << toJsonPretty(t) << "\n";
+  if (!o.good()) { std::cerr << "cannot write " << file.string() << "\n"; return 1; }
   std::cout << "✨ Created + saved template \"" << name << "\" -> library/templates/" << name
             << ".json (" << props.size() << " props, mood " << mood
             << ") — use \"template\": \"" << name << "\" in any script\n"
@@ -356,7 +360,7 @@ int sheetCmd(const std::string& out) {
     Value t = vjson::parse(readFile(findTemplate(n).string()));
     std::string display = t.at("display").s(n);
     Value script = vjson::parse(
-        "{\"title\":\"\",\"template\":\"" + n +
+        "{\"title\":\"\",\"template\":\"" + vjson::esc(n) +
         "\",\"cast\":[\"vic\",\"mia\",\"mayor\"],\"lines\":[{\"speaker\":\"vic\",\"text\":\"Hi!\"}]}");
     Canvas cv = renderer.frame(script, 0.6);
     int cx = (int)(idx % cols) * cellW, cy = header + (int)(idx / cols) * cellH;

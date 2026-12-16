@@ -10,9 +10,18 @@ namespace viclite {
 using vjson::Value;
 namespace fs = std::filesystem;
 
-inline constexpr int W = 540;
+inline constexpr int W = 540;   // base / preview resolution
 inline constexpr int H = 960;
 inline constexpr int FPS = 30;  // default render frame rate
+
+// Output frame size + caption preset override for a render job. The scene
+// and captions are drawn natively at this size (full-screen 9:16 fill —
+// no letterbox bars), so 1080x1920 is sharp, not an upscale of 540x960.
+struct OutputConfig {
+  int width = W;
+  int height = H;
+  std::string captionPreset;  // "" = use script's captions style
+};
 
 struct RGB { int r, g, b; };
 RGB hexcol(const std::string& c);

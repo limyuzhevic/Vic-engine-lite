@@ -1,2 +1,3 @@
 .browsers/
 *.png
+.xvfb.pid

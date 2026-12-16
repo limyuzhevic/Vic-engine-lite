@@ -253,4 +253,35 @@ else
 fi
 ./build/vic-lite render examples/demo.json --out out/blip-test.mp4 --voice blip >/dev/null
 
+# captions: burned-in word-highlight system + full-screen 1080x1920
+test -f engine/captions.hpp && test -f engine/captions.cpp
+test -f examples/captions-demo.json
+grep -q "captions.cpp" CMakeLists.txt && grep -q -- "--fullscreen" src/main.cpp
+grep -q "drawCaptions" engine/viccpp.cpp && grep -q "drawCaptions" engine/renderer.cpp
+./build/vic-lite render examples/captions-demo.json --out out/captions-test.mp4 --fullscreen --voice blip > /tmp/vic-captions.txt
+grep -q "1080x1920 full-screen, captions burned in" /tmp/vic-captions.txt
+python3 - <<'PYEOF'
+import json, subprocess
+probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+  '-show_entries','stream=width,height,r_frame_rate','-of','json','out/captions-test.mp4']))
+st=probe['streams'][0]
+assert (st['width'],st['height'],st['r_frame_rate'])==(1080,1920,'30/1'), st
+# burned-in captions: extract a mid-line frame, the highlight pill colour
+# must be present in the lower safe area, and the bottom corners must be
+# scene (ground), not a black letterbox/caption bar.
+subprocess.check_call(['ffmpeg','-y','-v','error','-ss','1.2','-i','out/captions-test.mp4',
+                       '-frames:v','1','out/captions-test.png'])
+from PIL import Image
+im=Image.open('out/captions-test.png').convert('RGB')
+assert im.size==(1080,1920), im.size
+lower=im.crop((0,int(1920*0.62),1080,int(1920*0.92)))
+yellow=sum(1 for r,g,b in lower.getdata() if r>220 and g>190 and b<90)
+assert yellow>3000, f'highlight pill pixels={yellow}'
+for corner in [(8,1912),(1072,1912),(8,8),(1072,8)]:
+    r,g,b=im.getpixel(corner)
+    assert not (r<25 and g<25 and b<25), f'black bar at {corner}: {(r,g,b)}'
+print('captions/fullscreen ok: 1080x1920, highlight px', yellow)
+PYEOF
+./build/vic-lite render examples/demo.json --out out/captions-off.mp4 --captions off --voice blip >/dev/null
+
 echo "ALL TESTS PASSED"

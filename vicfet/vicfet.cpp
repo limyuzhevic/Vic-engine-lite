@@ -12,17 +12,31 @@
 #include <cstdio>
 #include <fstream>
 #include <iostream>
+#include <csignal>
 #include <regex>
 #include <unistd.h>
 #include <sys/wait.h>
 
 namespace viclite::vicfet {
 namespace {
+// Escape a value for a curl -K config line (quotes/backslash/newlines in a
+// URL or path must not inject extra config options).
+std::string cfgEsc(const std::string& v) {
+  std::string o;
+  for (char c : v) {
+    if (c == '"' || c == '\\') o += '\\';
+    if (c == '\n' || c == '\r') continue;
+    o += c;
+  }
+  return o;
+}
 std::string curlGet(const std::string& url) {
-  std::string cfg = "url = \"" + url + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite-vicfet\"\n";
+  std::signal(SIGPIPE, SIG_IGN);  // curl missing/dying must not kill us
+  std::string cfg = "url = \"" + cfgEsc(url) + "\"\nmax-time = 25\nuser-agent = \"vic-engine-lite-vicfet\"\n";
   int inpipe[2], outpipe[2];
   if (pipe(inpipe) || pipe(outpipe)) return "";
   pid_t pid = fork();
+  if (pid < 0) { close(inpipe[0]); close(inpipe[1]); close(outpipe[0]); close(outpipe[1]); return ""; }
   if (pid == 0) {
     dup2(inpipe[0], 0); dup2(outpipe[1], 1);
     close(inpipe[0]); close(inpipe[1]); close(outpipe[0]); close(outpipe[1]);
@@ -38,9 +52,11 @@ std::string curlGet(const std::string& url) {
   return out;
 }
 bool curlDownload(const std::string& url, const fs::path& dest) {
-  std::string cfg = "url = \"" + url + "\"\nmax-time = 30\nlocation\noutput = \"" + dest.string() + "\"\n";
+  std::signal(SIGPIPE, SIG_IGN);
+  std::string cfg = "url = \"" + cfgEsc(url) + "\"\nmax-time = 30\nlocation\noutput = \"" + cfgEsc(dest.string()) + "\"\n";
   int inpipe[2]; if (pipe(inpipe)) return false;
   pid_t pid = fork();
+  if (pid < 0) { close(inpipe[0]); close(inpipe[1]); return false; }
   if (pid == 0) { dup2(inpipe[0], 0); close(inpipe[0]); close(inpipe[1]);
     execlp("curl", "curl", "-s", "-K", "-", (char*)nullptr); _exit(127); }
   close(inpipe[0]); (void)!write(inpipe[1], cfg.data(), cfg.size()); close(inpipe[1]);
@@ -117,6 +133,7 @@ void saveItem(const Item& it) {
 }  // namespace
 
 std::vector<Item> search(const std::string& keyword, int limit) {
+  limit = std::max(1, std::min(limit, 10));  // one catalog page
   std::string resp = curlGet("https://catalog.roblox.com/v1/search/items?category=All&keyword=" +
                              urlEnc(keyword) + "&limit=" + std::to_string(10));
   std::vector<std::string> ids;
@@ -129,7 +146,8 @@ std::vector<Item> search(const std::string& keyword, int limit) {
 }
 Item fetchItem(const std::string& idOrKeyword) {
   bool numeric = !idOrKeyword.empty() &&
-      std::all_of(idOrKeyword.begin(), idOrKeyword.end(), ::isdigit);
+      std::all_of(idOrKeyword.begin(), idOrKeyword.end(),
+                  [](unsigned char c) { return std::isdigit(c); });
   Item it;
   if (numeric) it = details(idOrKeyword);
   else {
@@ -137,7 +155,7 @@ Item fetchItem(const std::string& idOrKeyword) {
     if (hits.empty()) return it;
     it = hits[0];
   }
-  if (!it.id.empty()) { saveItem(it); it.cached = true; }
+  if (!it.id.empty() && !it.name.empty()) { saveItem(it); it.cached = true; }
   return it;
 }
 int searchCmd(const std::string& keyword, int limit) {
@@ -172,7 +190,12 @@ int effectCmd(const std::string& name) {
     {"stars", {"stars", "#ffd60a", "floating stars"}},
   };
   auto it = fx.find(lower(name));
-  E e = it != fx.end() ? it->second : E{"fireball", "#ffd166", "procedural effect"};
+  if (it == fx.end()) {
+    std::cerr << "vicfet: unknown effect \"" << name
+              << "\" (fireball|portal|lightning|explosion|magic|snow|hearts|stars)\n";
+    return 1;
+  }
+  E e = it->second;
   auto dir = rootDir() / "library/effects"; fs::create_directories(dir);
   std::ofstream o(dir / (slug(name) + ".json"));
   o << "{\"name\":\"" << vjson::esc(name) << "\",\"kind\":\"" << e.kind

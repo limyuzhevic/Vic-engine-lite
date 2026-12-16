@@ -81,6 +81,10 @@ def fetch():
 
 
 if __name__ == "__main__":
-    if "--fetch-assets" in sys.argv:
+    args = sys.argv[1:]
+    if args == ["--fetch-assets"]:
         sys.exit(fetch())
-    sys.exit(check())
+    if args in ([], ["--check"]):
+        sys.exit(check())
+    print(__doc__)
+    sys.exit(2)

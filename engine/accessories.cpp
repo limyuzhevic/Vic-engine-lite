@@ -37,8 +37,16 @@ MeshPtr load(long long assetId) {
         g.alpha = (float)gd.at("alpha").n(1);
         std::string tex = gd.at("texture").s();
         if (!tex.empty()) g.tex = r6::libraryTexture("accessories/" + tex);
-        if (!g.faces.empty() && g.normals.size() == g.verts.size())
-          m->groups.push_back(std::move(g));
+        // Renderer indexes verts/uvs by face index unchecked: only keep
+        // groups that are provably in range (corrupt cache -> box fallback).
+        size_t nv = g.verts.size() / 3;
+        bool ok = !g.faces.empty() && g.faces.size() % 3 == 0 &&
+                  g.verts.size() % 3 == 0 && g.normals.size() == g.verts.size() &&
+                  g.uvs.size() == nv * 2;
+        if (ok)
+          for (int idx : g.faces)
+            if (idx < 0 || (size_t)idx >= nv) { ok = false; break; }
+        if (ok) m->groups.push_back(std::move(g));
       }
       if (!m->groups.empty()) mesh = m;
     } catch (...) {

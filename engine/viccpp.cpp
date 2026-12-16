@@ -5,6 +5,7 @@
 #include "logic.hpp"
 #include "r6.hpp"
 #include "r6_mesh.hpp"
+#include "captions.hpp"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -606,7 +607,8 @@ const char* qualityName(Quality q) {
 
 struct Renderer::Impl {
   Quality q;
-  int ssaa, rw, rh;  // render resolution (W*ssaa, H*ssaa)
+  OutputConfig out;
+  int ssaa, rw, rh;  // render resolution (output * ssaa)
   bool grad, shadow;
   float soft;
   Pool pool;
@@ -623,10 +625,11 @@ struct Renderer::Impl {
   std::vector<std::string> cachedNames;
   Stats st;
 
-  Impl(Quality q_, int threads)
-      : q(q_),
-        ssaa(q_ == Quality::High || q_ == Quality::Ultra ? 2 : 1),
-        rw(W * ssaa), rh(H * ssaa),
+  Impl(Quality q_, int threads, OutputConfig out_)
+      : q(q_), out(out_),
+        // Native 1080-wide output is already sharp; SSAA only at base res.
+        ssaa((q_ == Quality::High || q_ == Quality::Ultra) && out_.width <= 540 ? 2 : 1),
+        rw(out_.width * ssaa), rh(out_.height * ssaa),
         grad(q_ != Quality::Fast),
         shadow(q_ != Quality::Fast),
         soft(q_ == Quality::High || q_ == Quality::Ultra ? 0.18f : 0.f),
@@ -647,7 +650,8 @@ struct Renderer::Impl {
       for (int x = 0; x < rw; x++) { row[x*3] = r; row[x*3+1] = g; row[x*3+2] = bl; }
     });
     // sun with radial falloff (glow)
-    int cx = 465 * ssaa, cy = 110 * ssaa, R = 42 * ssaa;
+    double rs = rw / 540.0;
+    int cx = (int)(465 * rs), cy = (int)(110 * rs), R = (int)(42 * rs);
     for (int y = std::max(0, cy - R * 2); y < std::min(rh, cy + R * 2); y++)
       for (int x = std::max(0, cx - R * 2); x < std::min(rw, cx + R * 2); x++) {
         float dx = (x - cx) / (float)R, dy = (y - cy) / (float)R;
@@ -665,7 +669,8 @@ struct Renderer::Impl {
     Scene s;
     RGB ground = hexcol(set.at("ground").s("#58b368"));
     Col gNear = mul(colOf(ground), 1.08f), gFar = mul(colOf(ground), 0.82f);
-    s.quad({-7,0,6},{7,0,6},{7,0,-1.5f},{-7,0,-1.5f}, gFar, gFar, gNear, gNear);
+    // Ground past every edge: full-screen fill, no letterbox/bar.
+    s.quad({-14,0,9},{14,0,9},{14,0,-4},{-14,0,-4}, gFar, gFar, gNear, gNear);
     if (q == Quality::Ultra)  // studs detail
       for (int gx = -5; gx <= 5; gx++)
         for (int gz = 0; gz <= 4; gz++)
@@ -724,14 +729,16 @@ struct Renderer::Impl {
     int n = (int)names.size();
     struct Label { std::string name; int x, y; bool speaking; };
     std::vector<Label> labels;
+    std::string speakerDisplay;
     for (int i = 0; i < n; i++) {
-      double spacing = n <= 3 ? 2.35 : (n == 4 ? 1.8 : 6.4 / (n - 1));
+      double spacing = n <= 3 ? 2.2 : (n == 4 ? 1.65 : 6.0 / (n - 1));
       double x = n == 1 ? 0 : (i - (n - 1) / 2.0) * spacing;
       bool speaking = names[i] == cur.at("speaker").s();
       ActorState ast = stateAt(cachedEvents, names[i], t);
       addCharacter(scene, cast.at(names[i]), x, 0.4, t, speaking, i * 1.7, ast,
                    grad, shadow, soft, script.at("pose").s() == "tpose");
-      auto np = project(x + ast.dx, 3.05 * cast.at(names[i]).at("height").n(1.0) + ast.y, 0.4 + ast.dz, t);
+      if (speaking) speakerDisplay = cast.at(names[i]).at("display").s(names[i]);
+      auto np = project(x + ast.dx, 3.05 * cast.at(names[i]).at("height").n(1.0) + ast.y, 0.4 + ast.dz, t, out.width, out.height);
       labels.push_back({cast.at(names[i]).at("display").s(names[i]), (int)np.x, (int)np.y, speaking});
     }
 
@@ -740,9 +747,9 @@ struct Renderer::Impl {
     auto proj = [&](V3 p, float& sx, float& sy, float& depth) {
       double rx = p.x * ca - (p.z - 1) * sa;
       double rz = p.x * sa + (p.z - 1) * ca + 1;
-      double s = 74.0 / (1 + rz * 0.16);
-      sx = (float)((W / 2 + rx * s) * ssaa);
-      sy = (float)((H * 0.72 - (p.y + rz * 0.55) * s * 0.92) * ssaa);
+      double s = 76.0 * (out.width / 540.0) / (1 + rz * 0.16);
+      sx = (float)((out.width / 2 + rx * s) * ssaa);
+      sy = (float)((out.height * 0.70 - (p.y + rz * 0.55) * s * 0.92) * ssaa);
       depth = (float)rz;
     };
     std::vector<RTri> opaque, transparent;
@@ -880,12 +887,12 @@ struct Renderer::Impl {
     if (!transparent.empty()) rasterPass(transparent, true);
 
     // --- downsample (SSAA box filter, parallel rows) + overlay ---
-    Canvas cv;
+    Canvas cv(out.width, out.height);
     if (ssaa == 1) {
       cv.buf = fb;
     } else {
-      pool.parallel(H, [&](int y) {
-        for (int x = 0; x < W; x++) {
+      pool.parallel(out.height, [&](int y) {
+        for (int x = 0; x < out.width; x++) {
           int sr = 0, sg = 0, sb = 0;
           for (int dy = 0; dy < ssaa; dy++)
             for (int dx = 0; dx < ssaa; dx++) {
@@ -893,28 +900,26 @@ struct Renderer::Impl {
               sr += fb[i]; sg += fb[i+1]; sb += fb[i+2];
             }
           int n2 = ssaa * ssaa;
-          size_t o = ((size_t)y * W + x) * 3;
+          size_t o = ((size_t)y * out.width + x) * 3;
           cv.buf[o] = (uint8_t)(sr / n2); cv.buf[o+1] = (uint8_t)(sg / n2);
           cv.buf[o+2] = (uint8_t)(sb / n2);
         }
       });
     }
+    int labelScale = std::max(2, (int)std::lround(2.0 * out.width / 540.0));
     if (script.at("pose").s() != "tpose") for (auto& l : labels)
-      drawText(cv, l.name, l.x, l.y, 2, l.speaking ? RGB{255,230,80} : RGB{255,255,255});
-    auto title = wrap(script.at("title").s(), 26);
-    for (size_t i = 0; i < std::min<size_t>(title.size(), 2); i++)
-      drawText(cv, title[i], W / 2, 36 + (int)i * 34, 3, {255, 255, 255});
-    cv.rect(18, H - 190, W - 36, 150, {0, 0, 0});
-    auto cap = wrap(cur.at("text").s(), 24);
-    for (size_t i = 0; i < cap.size(); i++)
-      drawText(cv, cap[i], W / 2, H - 168 + (int)i * 36, 3, {255, 255, 120});
+      drawText(cv, l.name, l.x, l.y, labelScale, l.speaking ? RGB{255,230,80} : RGB{255,255,255});
+    auto capStyle = captions::styleFor(script, out.captionPreset);
+    captions::drawTitle(cv, script, t, capStyle);
+    captions::drawCaptions(cv, script, t, capStyle, speakerDisplay);
     st.ms = std::chrono::duration<double, std::milli>(
                 std::chrono::steady_clock::now() - t0).count();
     return cv;
   }
 };
 
-Renderer::Renderer(Quality q, int threads) : impl_(new Impl(q, threads)), quality_(q) {}
+Renderer::Renderer(Quality q, int threads, OutputConfig out)
+    : impl_(new Impl(q, threads, out)), quality_(q), out_(out) {}
 Renderer::~Renderer() { delete impl_; }
 Canvas Renderer::frame(const Value& script, double t) {
   Canvas cv = impl_->render(script, t);

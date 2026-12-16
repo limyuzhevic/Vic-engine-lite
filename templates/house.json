@@ -1,0 +1,144 @@
+{
+  "name": "house",
+  "display": "House Interior",
+  "emoji": "🏠",
+  "description": "Cosy living room: sofa, bed, shelf, lamp and rug",
+  "tags": [
+    "house",
+    "home",
+    "room"
+  ],
+  "mood": "cosy",
+  "sky": [
+    "#ffe5d9",
+    "#fff1e6"
+  ],
+  "ground": "#b08968",
+  "props": [
+    {
+      "kind": "box",
+      "x": 0,
+      "z": 3.4,
+      "w": 11,
+      "h": 8.5,
+      "d": 0.35,
+      "color": "#f1fa8c"
+    },
+    {
+      "kind": "box",
+      "x": -2.8,
+      "z": 3.15,
+      "w": 1.7,
+      "h": 1.7,
+      "d": 0.15,
+      "color": "#90e0ef",
+      "y": 3.6
+    },
+    {
+      "kind": "box",
+      "x": 2.8,
+      "z": 3.15,
+      "w": 1.7,
+      "h": 1.7,
+      "d": 0.15,
+      "color": "#90e0ef",
+      "y": 3.6
+    },
+    {
+      "kind": "sofa",
+      "x": -2.7,
+      "z": 1.7,
+      "color": "#4361ee"
+    },
+    {
+      "kind": "bed",
+      "x": 3.2,
+      "z": 1.9,
+      "color": "#ffafcc",
+      "accent": "#ffc8dd"
+    },
+    {
+      "kind": "shelf",
+      "x": 0,
+      "z": 2.53,
+      "w": 1.9,
+      "h": 2.2,
+      "color": "#9c6644",
+      "accent": "#e63946",
+      "roof": "#4361ee"
+    },
+    {
+      "kind": "table",
+      "x": 0.2,
+      "z": 1.15,
+      "color": "#e9c46a",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "box",
+      "x": 0,
+      "z": 0.85,
+      "w": 3.4,
+      "h": 0.09,
+      "d": 1.5,
+      "color": "#e63946"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.3,
+      "z": 1.4
+    },
+    {
+      "kind": "lamp",
+      "x": 4.35,
+      "z": 1.2
+    },
+    {
+      "kind": "flower",
+      "x": -4.0,
+      "z": 0.85,
+      "color": "#ff5d8f"
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "sofa",
+      "bed",
+      "bookshelf"
+    ],
+    "items": [
+      {
+        "query": "sofa",
+        "asset_id": 110238495602243,
+        "name": "Couch Sofa Background",
+        "creator": "fistlock",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1989
+      },
+      {
+        "query": "bed",
+        "asset_id": 90622276803133,
+        "name": "Bed💤",
+        "creator": "Bedtime UGC",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1755
+      },
+      {
+        "query": "bookshelf",
+        "asset_id": 86331848449165,
+        "name": "Bookshelf [FULL BODY]",
+        "creator": "Takut Studios",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1768
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend House Interior: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

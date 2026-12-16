@@ -1,0 +1,149 @@
+{
+  "name": "beach",
+  "display": "Beach",
+  "emoji": "🏖️",
+  "description": "Sand, sea, palms, umbrellas and a boat",
+  "tags": [
+    "beach",
+    "sea",
+    "summer"
+  ],
+  "mood": "sunny",
+  "sky": [
+    "#48cae4",
+    "#caf0f8"
+  ],
+  "ground": "#f4e1a6",
+  "props": [
+    {
+      "kind": "box",
+      "x": 0,
+      "z": 3.0,
+      "w": 12,
+      "h": 0.55,
+      "d": 2.6,
+      "color": "#0077b6"
+    },
+    {
+      "kind": "box",
+      "x": 0,
+      "z": 2.37,
+      "w": 12,
+      "h": 0.22,
+      "d": 0.5,
+      "color": "#90e0ef"
+    },
+    {
+      "kind": "palm",
+      "x": -3.6,
+      "z": 2.0,
+      "scale": 1.35
+    },
+    {
+      "kind": "palm",
+      "x": 3.8,
+      "z": 2.3,
+      "scale": 1.35
+    },
+    {
+      "kind": "umbrella",
+      "x": -2.2,
+      "z": 1.15,
+      "color": "#e63946",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "umbrella",
+      "x": 2.5,
+      "z": 1.25,
+      "color": "#4361ee",
+      "accent": "#ffd60a"
+    },
+    {
+      "kind": "boat",
+      "x": 1.8,
+      "z": 2.86,
+      "color": "#e76f51",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "box",
+      "x": -0.6,
+      "z": 0.8,
+      "w": 1.5,
+      "h": 0.1,
+      "d": 0.8,
+      "color": "#ff5d8f"
+    },
+    {
+      "kind": "box",
+      "x": 1.1,
+      "z": 0.75,
+      "w": 1.3,
+      "h": 0.1,
+      "d": 0.75,
+      "color": "#00b4d8"
+    },
+    {
+      "kind": "rock",
+      "x": -4.2,
+      "z": 2.34,
+      "w": 1.2,
+      "h": 0.9,
+      "color": "#adb5bd"
+    },
+    {
+      "kind": "cloud",
+      "x": -2.8,
+      "z": 4.9,
+      "y": 6.5
+    },
+    {
+      "kind": "cloud",
+      "x": 3.2,
+      "z": 5.1,
+      "y": 6.800000000000001
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "palm tree",
+      "beach umbrella",
+      "toy boat"
+    ],
+    "items": [
+      {
+        "query": "palm tree",
+        "asset_id": 135903119178704,
+        "name": "palm tree",
+        "creator": "SkyOfFallingStars",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1896
+      },
+      {
+        "query": "beach umbrella",
+        "asset_id": 96935374941223,
+        "name": "Beach Umbrella",
+        "creator": "Jazzyx3",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 5525
+      },
+      {
+        "query": "toy boat",
+        "asset_id": 97886399878318,
+        "name": "The Phantom Of The Opera Black Wooden Boat",
+        "creator": "Embryo",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1757
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Beach: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

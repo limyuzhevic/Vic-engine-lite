@@ -1,0 +1,145 @@
+{
+  "name": "pizza-shop",
+  "display": "Pizza Shop",
+  "emoji": "🍕",
+  "description": "Pizza restaurant with sign, tables, oven and pizza",
+  "tags": [
+    "pizza",
+    "food",
+    "shop"
+  ],
+  "mood": "tasty",
+  "sky": [
+    "#ffe5b4",
+    "#fff7e6"
+  ],
+  "ground": "#d6ccc2",
+  "props": [
+    {
+      "kind": "pizza_shop",
+      "x": 0,
+      "z": 2.62,
+      "w": 5.0,
+      "h": 2.9,
+      "d": 1.6,
+      "color": "#f4a261",
+      "roof": "#c1121f",
+      "accent": "#ffffff",
+      "scale": 1.28
+    },
+    {
+      "kind": "table",
+      "x": -2.9,
+      "z": 1.15,
+      "color": "#e9c46a",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "pizza",
+      "x": -2.9,
+      "z": 1.12,
+      "y": 0.86
+    },
+    {
+      "kind": "table",
+      "x": 2.9,
+      "z": 1.15,
+      "color": "#e9c46a",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "pizza",
+      "x": 2.9,
+      "z": 1.12,
+      "y": 0.86
+    },
+    {
+      "kind": "chair",
+      "x": -3.75,
+      "z": 1.0,
+      "color": "#e76f51"
+    },
+    {
+      "kind": "chair",
+      "x": 3.75,
+      "z": 1.0,
+      "color": "#e76f51"
+    },
+    {
+      "kind": "oven",
+      "x": -4.25,
+      "z": 1.96,
+      "color": "#6c757d"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.4,
+      "z": 0.85
+    },
+    {
+      "kind": "lamp",
+      "x": 4.4,
+      "z": 0.85
+    },
+    {
+      "kind": "bush",
+      "x": -1.8,
+      "z": 1.8
+    },
+    {
+      "kind": "bush",
+      "x": 1.8,
+      "z": 1.8
+    },
+    {
+      "kind": "sign",
+      "x": 0,
+      "z": 1.75,
+      "w": 1.5,
+      "h": 0.8,
+      "color": "#c1121f",
+      "accent": "#ffd60a"
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "pizza",
+      "pizza oven",
+      "restaurant table"
+    ],
+    "items": [
+      {
+        "query": "pizza",
+        "asset_id": 85203113582902,
+        "name": " Pizza",
+        "creator": "Oblivix1s",
+        "asset_type_id": 47,
+        "opencloud_verified": true,
+        "cached_bytes": 1890
+      },
+      {
+        "query": "pizza oven",
+        "asset_id": 108316316658081,
+        "name": "꒰♡꒱ cute bunny oven backpack in black (1.0)",
+        "creator": "ivorra",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1743
+      },
+      {
+        "query": "restaurant table",
+        "asset_id": 92741468510025,
+        "name": "KFC Restaurant Fried Chicken Night Working Store",
+        "creator": "RevenanceZ",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 876
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Pizza Shop: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

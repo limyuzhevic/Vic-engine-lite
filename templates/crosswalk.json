@@ -1,0 +1,138 @@
+{
+  "name": "crosswalk",
+  "display": "Crosswalk",
+  "emoji": "🚦",
+  "description": "Road crossing with zebra stripes, traffic light and cars",
+  "tags": [
+    "road",
+    "city",
+    "crossing"
+  ],
+  "mood": "busy",
+  "sky": [
+    "#8ecae6",
+    "#e0fbfc"
+  ],
+  "ground": "#6c757d",
+  "props": [
+    {
+      "kind": "building",
+      "x": -3.4,
+      "z": 2.67,
+      "w": 2.6,
+      "h": 3.6,
+      "color": "#ffb703",
+      "roof": "#023047",
+      "scale": 1.28
+    },
+    {
+      "kind": "building",
+      "x": 3.5,
+      "z": 2.73,
+      "w": 2.8,
+      "h": 4.2,
+      "color": "#90e0ef",
+      "roof": "#0077b6",
+      "scale": 1.28
+    },
+    {
+      "kind": "road",
+      "x": 0,
+      "z": 2.15,
+      "w": 11,
+      "d": 1.5
+    },
+    {
+      "kind": "crosswalk",
+      "x": 0,
+      "z": 0.95,
+      "w": 5.6,
+      "d": 1.35
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.9,
+      "z": 0.75
+    },
+    {
+      "kind": "traffic_light",
+      "x": 3.0,
+      "z": 1.65
+    },
+    {
+      "kind": "car",
+      "x": -3.3,
+      "z": 2.15,
+      "color": "#e63946"
+    },
+    {
+      "kind": "car",
+      "x": 3.4,
+      "z": 2.2,
+      "color": "#4361ee"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.3,
+      "z": 0.9
+    },
+    {
+      "kind": "lamp",
+      "x": 4.3,
+      "z": 0.9
+    },
+    {
+      "kind": "tree",
+      "x": -4.4,
+      "z": 2.23,
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": 4.5,
+      "z": 2.29,
+      "scale": 1.28
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "traffic light",
+      "toy car",
+      "road sign"
+    ],
+    "items": [
+      {
+        "query": "traffic light",
+        "asset_id": 11342621842,
+        "name": "Traffic Light",
+        "creator": "Monkeybit29",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 4782
+      },
+      {
+        "query": "toy car",
+        "asset_id": 105290006611732,
+        "name": "Toy Car Belt 3.0",
+        "creator": "zpez",
+        "asset_type_id": 47,
+        "opencloud_verified": true,
+        "cached_bytes": 1886
+      },
+      {
+        "query": "road sign",
+        "asset_id": 15548153259,
+        "name": "Road Sign Armor Shoulder Left",
+        "creator": "Culprits1's UGC Group",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5440
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Crosswalk: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

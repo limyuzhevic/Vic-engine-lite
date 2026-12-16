@@ -1,0 +1,19 @@
+keys.env
+.env
+build/
+out/
+# Downloaded/generated library cache — shipped in the Release assets.zip,
+# installed by: python3 setup_assets.py --fetch-assets
+library/accessories/
+library/assets/
+library/body/
+library/textures/
+library/characters/
+library/vicfet/
+library/effects/
+library/sets/
+library/character-sheet.png
+library/templates-sheet.png
+assets.zip
+__pycache__/
+*.tmp

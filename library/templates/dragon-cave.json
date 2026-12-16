@@ -1,0 +1,186 @@
+{
+  "ai": {
+    "can_extend": true,
+    "created_from": "dark dragon cave with lava and gold treasure",
+    "prompt_hint": "Extend Dragon cave: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  },
+  "description": "dark dragon cave with lava and gold treasure",
+  "display": "Dragon cave",
+  "emoji": "✨",
+  "ground": "#3d405b",
+  "mood": "dangerous",
+  "name": "dragon-cave",
+  "props": [
+    {
+      "color": "#f8f9fa",
+      "kind": "moon",
+      "w": 0.6,
+      "x": 3.9,
+      "y": 5,
+      "z": 3.28
+    },
+    {
+      "color": "#ffffff",
+      "kind": "stars",
+      "x": -2.6,
+      "y": 4.5,
+      "z": 2.89
+    },
+    {
+      "color": "#9b5de5",
+      "kind": "portal",
+      "x": 0,
+      "y": 3.9,
+      "z": 2.01
+    },
+    {
+      "color": "#6c5849",
+      "h": 3.6,
+      "kind": "volcano",
+      "w": 4.2,
+      "x": 0,
+      "z": 2.89,
+      "scale": 1.28
+    },
+    {
+      "color": "#ff5400",
+      "d": 1.1,
+      "h": 0.18,
+      "kind": "box",
+      "w": 7.5,
+      "x": 0,
+      "z": 1.75
+    },
+    {
+      "color": "#ff6b35",
+      "kind": "fireball",
+      "x": -2.8,
+      "y": 3.4,
+      "z": 2.12
+    },
+    {
+      "color": "#343a40",
+      "h": 1.4,
+      "kind": "rock",
+      "w": 1.5,
+      "x": 3.9,
+      "z": 2.2
+    },
+    {
+      "color": "#ffd60a",
+      "d": 0.8,
+      "h": 0.7,
+      "kind": "box",
+      "w": 1.1,
+      "x": -3.4,
+      "z": 1.1
+    },
+    {
+      "color": "#ffd60a",
+      "kind": "stars",
+      "x": 3.2,
+      "y": 2.6,
+      "z": 1.9
+    },
+    {
+      "kind": "tree",
+      "x": -4.4,
+      "z": 2
+    },
+    {
+      "kind": "tree",
+      "x": 4.4,
+      "z": 2
+    },
+    {
+      "kind": "lamp",
+      "x": -4.2,
+      "z": 0.9
+    },
+    {
+      "kind": "lamp",
+      "x": 4.2,
+      "z": 0.9
+    },
+    {
+      "kind": "cloud",
+      "x": 2.9,
+      "y": 6.6,
+      "z": 5
+    }
+  ],
+  "roblox": {
+    "items": [
+      {
+        "query": "haunted house",
+        "asset_id": 71235092089644,
+        "name": "Haunted House ",
+        "creator": "curious oddities",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1747
+      },
+      {
+        "query": "ghost",
+        "asset_id": 121485051252454,
+        "name": "Ghost ",
+        "creator": "iNyaNeko",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 5491
+      },
+      {
+        "query": "volcano",
+        "asset_id": 15872541541,
+        "name": "Volcano Shelly",
+        "creator": "AlterDemon Studio",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5420
+      },
+      {
+        "query": "dragon wings",
+        "asset_id": 130870092125812,
+        "name": "Dragon Wings",
+        "creator": "whoseqliz",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5488
+      },
+      {
+        "query": "treasure chest",
+        "asset_id": 94635543890032,
+        "name": "Treasure Chest",
+        "creator": "Very Classic",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 5418
+      },
+      {
+        "query": "gold crown",
+        "asset_id": 123961212569839,
+        "name": "Gold Crown",
+        "creator": "qliz",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1737
+      }
+    ],
+    "queries": [
+      "haunted house",
+      "ghost",
+      "volcano",
+      "dragon wings",
+      "treasure chest",
+      "gold crown"
+    ],
+    "source": "opencloud+procedural"
+  },
+  "sky": [
+    "#370617",
+    "#9d0208"
+  ],
+  "tags": [
+    "ai-created"
+  ]
+}

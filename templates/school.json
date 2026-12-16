@@ -1,0 +1,139 @@
+{
+  "name": "school",
+  "display": "School",
+  "emoji": "🏫",
+  "description": "School building, blackboard, desks, flag and trees",
+  "tags": [
+    "school",
+    "class",
+    "teacher"
+  ],
+  "mood": "cheerful",
+  "sky": [
+    "#7ec8ff",
+    "#dff4ff"
+  ],
+  "ground": "#58b368",
+  "props": [
+    {
+      "kind": "school",
+      "x": 0,
+      "z": 2.56,
+      "w": 5.2,
+      "h": 3.0,
+      "d": 1.6,
+      "color": "#f4a261",
+      "roof": "#c1121f",
+      "accent": "#ffffff",
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": -3.6,
+      "z": 1.9,
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": 3.7,
+      "z": 1.96,
+      "scale": 1.28
+    },
+    {
+      "kind": "fence",
+      "x": 0,
+      "z": 1.55,
+      "w": 8,
+      "color": "#ffffff"
+    },
+    {
+      "kind": "blackboard",
+      "x": -2.9,
+      "z": 1.15,
+      "w": 1.7,
+      "h": 1.0,
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "desk",
+      "x": 2.7,
+      "z": 1.05,
+      "color": "#e9c46a",
+      "accent": "#4361ee"
+    },
+    {
+      "kind": "chair",
+      "x": 3.45,
+      "z": 0.95,
+      "color": "#e76f51"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.1,
+      "z": 1.0
+    },
+    {
+      "kind": "bush",
+      "x": -1.9,
+      "z": 1.7
+    },
+    {
+      "kind": "bush",
+      "x": 2.0,
+      "z": 1.7
+    },
+    {
+      "kind": "cloud",
+      "x": -3.2,
+      "z": 4.6,
+      "y": 6.199999999999999
+    },
+    {
+      "kind": "cloud",
+      "x": 3.0,
+      "z": 4.8,
+      "y": 6.6
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "school desk",
+      "blackboard",
+      "school backpack"
+    ],
+    "items": [
+      {
+        "query": "school desk",
+        "asset_id": 81809662315224,
+        "name": "School Desk",
+        "creator": "HulaHoopman6",
+        "asset_type_id": 47,
+        "opencloud_verified": true,
+        "cached_bytes": 5412
+      },
+      {
+        "query": "blackboard",
+        "asset_id": 276792561,
+        "name": "MCR BlackBoard",
+        "creator": "Vendetta's Business Association",
+        "asset_type_id": 2,
+        "opencloud_verified": true,
+        "cached_bytes": 555
+      },
+      {
+        "query": "school backpack",
+        "asset_id": 136159652217905,
+        "name": "Japanese School Backpack Randoseru - Pastel Blue",
+        "creator": "Lilylune",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1803
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend School: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

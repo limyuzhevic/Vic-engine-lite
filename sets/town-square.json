@@ -1,0 +1,1 @@
+{"ground": "#58b368", "name": "Town Square", "props": [{"color": "#f4a261", "kind": "house", "roof": "#c1121f", "x": -3.2, "z": 2.5}, {"color": "#ffd166", "kind": "house", "roof": "#4361ee", "x": 3.4, "z": 2.8}, {"kind": "tree", "x": -2.2, "z": 2.0}, {"kind": "tree", "x": 2.4, "z": 2.0}, {"kind": "fountain", "x": 0, "z": 3.2}], "sky": ["#7ec8ff", "#dff4ff"]}

@@ -1,0 +1,1 @@
+{"name": "vicfet-demo", "sky": ["#7ec8ff", "#dff4ff"], "ground": "#58b368", "props": [{"kind": "house", "x": -3.2, "z": 2.5, "color": "#f4a261", "roof": "#c1121f"}, {"kind": "fireball", "x": 0, "y": 3.4, "z": 2.2, "color": "#ff6b35"}, {"kind": "portal", "x": 3.1, "y": 2.6, "z": 2.4, "color": "#9b5de5"}, {"kind": "tree", "x": -2.2, "z": 0.8}]}

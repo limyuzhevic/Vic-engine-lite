@@ -1,0 +1,144 @@
+{
+  "name": "castle",
+  "display": "Castle",
+  "emoji": "🏰",
+  "description": "Stone castle with towers, gate, flags and torches",
+  "tags": [
+    "castle",
+    "king",
+    "knight"
+  ],
+  "mood": "royal",
+  "sky": [
+    "#90caf9",
+    "#e3f2fd"
+  ],
+  "ground": "#4c956c",
+  "props": [
+    {
+      "kind": "castle_tower",
+      "x": -3.3,
+      "z": 2.5,
+      "w": 1.6,
+      "h": 3.8,
+      "color": "#adb5bd",
+      "roof": "#4361ee",
+      "accent": "#e63946",
+      "scale": 1.28
+    },
+    {
+      "kind": "castle_tower",
+      "x": 3.3,
+      "z": 2.5,
+      "w": 1.6,
+      "h": 3.8,
+      "color": "#adb5bd",
+      "roof": "#4361ee",
+      "accent": "#e63946",
+      "scale": 1.28
+    },
+    {
+      "kind": "wall",
+      "x": 0,
+      "z": 2.56,
+      "w": 5.4,
+      "h": 2.5,
+      "color": "#ced4da",
+      "scale": 1.28
+    },
+    {
+      "kind": "gate",
+      "x": 0,
+      "z": 2.42,
+      "w": 2.2,
+      "h": 2.1,
+      "color": "#adb5bd",
+      "scale": 1.28
+    },
+    {
+      "kind": "path",
+      "x": 0,
+      "z": 1.5,
+      "w": 1.8,
+      "d": 3.4,
+      "color": "#d6ccc2"
+    },
+    {
+      "kind": "pine",
+      "x": -4.4,
+      "z": 2.0
+    },
+    {
+      "kind": "pine",
+      "x": 4.4,
+      "z": 2.0
+    },
+    {
+      "kind": "lamp",
+      "x": -1.7,
+      "z": 1.15
+    },
+    {
+      "kind": "lamp",
+      "x": 1.7,
+      "z": 1.15
+    },
+    {
+      "kind": "bush",
+      "x": -2.8,
+      "z": 1.4
+    },
+    {
+      "kind": "bush",
+      "x": 2.8,
+      "z": 1.4
+    },
+    {
+      "kind": "cloud",
+      "x": 0,
+      "z": 5.2,
+      "y": 6.800000000000001
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "castle",
+      "knight sword",
+      "crown"
+    ],
+    "items": [
+      {
+        "query": "castle",
+        "asset_id": 125891947241428,
+        "name": "Castle Golem's Pauldron (Obsidian) [Left]",
+        "creator": "UndauntedK's Extra Outfits & Armour",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5097
+      },
+      {
+        "query": "knight sword",
+        "asset_id": 134958964006404,
+        "name": "Knight Sword",
+        "creator": "WONDER UGC",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1781
+      },
+      {
+        "query": "crown",
+        "asset_id": 75936706645821,
+        "name": "Crown",
+        "creator": "fabulouskadirard",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 5468
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Castle: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

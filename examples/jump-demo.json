@@ -1,0 +1,13 @@
+{
+  "title": "In this town, saying pizza makes everyone jump",
+  "set": "town-square",
+  "cast": ["vic", "mia", "mayor"],
+  "rule": {"trigger_word": "pizza", "action": "jump", "who": "all"},
+  "lines": [
+    {"speaker": "vic", "text": "In this town, one word makes everyone jump!", "action": "wave"},
+    {"speaker": "mia", "text": "Wait, which word? Do not say pizza!", "react": {"mayor": "fall"}},
+    {"speaker": "mayor", "text": "I am okay! Nobody say it again.", "action": "spin"},
+    {"speaker": "vic", "text": "Pizza pizza pizza!", "actions": [{"type": "walk", "distance": 0.9}]},
+    {"speaker": "mia", "text": "Okay that was actually fun.", "action": "dance", "react": {"vic": "sit", "mayor": "wave"}}
+  ]
+}

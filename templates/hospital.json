@@ -1,0 +1,137 @@
+{
+  "name": "hospital",
+  "display": "Hospital",
+  "emoji": "🏥",
+  "description": "Hospital building, ambulance car and red cross",
+  "tags": [
+    "hospital",
+    "doctor",
+    "health"
+  ],
+  "mood": "clean",
+  "sky": [
+    "#caf0f8",
+    "#ffffff"
+  ],
+  "ground": "#95d5b2",
+  "props": [
+    {
+      "kind": "hospital",
+      "x": 0,
+      "z": 2.62,
+      "w": 5.4,
+      "h": 3.3,
+      "d": 1.6,
+      "color": "#f8f9fa",
+      "roof": "#e63946",
+      "scale": 1.28
+    },
+    {
+      "kind": "car",
+      "x": -3.2,
+      "z": 1.55,
+      "color": "#ffffff"
+    },
+    {
+      "kind": "box",
+      "x": -3.2,
+      "z": 1.0,
+      "w": 0.7,
+      "h": 0.55,
+      "d": 0.1,
+      "color": "#e63946"
+    },
+    {
+      "kind": "road",
+      "x": 0,
+      "z": 1.35,
+      "w": 10,
+      "d": 1.25
+    },
+    {
+      "kind": "tree",
+      "x": -4.2,
+      "z": 2.01,
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": 4.2,
+      "z": 2.01,
+      "scale": 1.28
+    },
+    {
+      "kind": "bench",
+      "x": 2.9,
+      "z": 0.9,
+      "color": "#9c6644"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.4,
+      "z": 0.9
+    },
+    {
+      "kind": "lamp",
+      "x": 4.4,
+      "z": 0.9
+    },
+    {
+      "kind": "bush",
+      "x": -2.0,
+      "z": 1.95
+    },
+    {
+      "kind": "bush",
+      "x": 2.1,
+      "z": 1.95
+    },
+    {
+      "kind": "cloud",
+      "x": -3.0,
+      "z": 5.0,
+      "y": 6.6
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "hospital",
+      "ambulance",
+      "stethoscope"
+    ],
+    "items": [
+      {
+        "query": "hospital",
+        "asset_id": 101650057463908,
+        "name": "Animal Hospital - Puppy Patient Body Bandages",
+        "creator": "Forsaken UGCS For you",
+        "asset_type_id": 45,
+        "opencloud_verified": true,
+        "cached_bytes": 1827
+      },
+      {
+        "query": "ambulance",
+        "asset_id": 106983664992480,
+        "name": "Ambulance (Ride)",
+        "creator": "1:43 am",
+        "asset_type_id": 47,
+        "opencloud_verified": true,
+        "cached_bytes": 5472
+      },
+      {
+        "query": "stethoscope",
+        "asset_id": 30844997,
+        "name": "Stethoscope",
+        "creator": "Roblox",
+        "asset_type_id": 43,
+        "opencloud_verified": true,
+        "cached_bytes": 1214
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Hospital: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

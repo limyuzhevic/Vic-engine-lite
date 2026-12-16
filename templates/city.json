@@ -1,0 +1,148 @@
+{
+  "name": "city",
+  "display": "City Street",
+  "emoji": "🏙️",
+  "description": "Skyscrapers, road, bus, lamps and signs",
+  "tags": [
+    "city",
+    "street",
+    "busy"
+  ],
+  "mood": "busy",
+  "sky": [
+    "#a2d2ff",
+    "#eaf6ff"
+  ],
+  "ground": "#8d99ae",
+  "props": [
+    {
+      "kind": "building",
+      "x": -3.8,
+      "z": 2.73,
+      "w": 2.2,
+      "h": 5.0,
+      "color": "#4361ee",
+      "roof": "#212529",
+      "scale": 1.28
+    },
+    {
+      "kind": "building",
+      "x": -1.25,
+      "z": 2.86,
+      "w": 2.3,
+      "h": 4.1,
+      "color": "#ffb703",
+      "roof": "#fb8500",
+      "scale": 1.28
+    },
+    {
+      "kind": "building",
+      "x": 1.35,
+      "z": 2.86,
+      "w": 2.3,
+      "h": 4.7,
+      "color": "#90e0ef",
+      "roof": "#0077b6",
+      "scale": 1.28
+    },
+    {
+      "kind": "building",
+      "x": 3.85,
+      "z": 2.73,
+      "w": 2.1,
+      "h": 3.7,
+      "color": "#ffafcc",
+      "roof": "#c9184a",
+      "scale": 1.28
+    },
+    {
+      "kind": "road",
+      "x": 0,
+      "z": 1.55,
+      "w": 11,
+      "d": 1.7
+    },
+    {
+      "kind": "bus",
+      "x": -3.1,
+      "z": 1.6,
+      "color": "#ffd60a"
+    },
+    {
+      "kind": "car",
+      "x": 3.2,
+      "z": 1.55,
+      "color": "#e63946"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.4,
+      "z": 0.8
+    },
+    {
+      "kind": "lamp",
+      "x": 4.4,
+      "z": 0.8
+    },
+    {
+      "kind": "sign",
+      "x": -2.4,
+      "z": 0.85,
+      "w": 1.3,
+      "h": 0.75,
+      "color": "#2ec4b6",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "tree",
+      "x": 2.45,
+      "z": 0.85
+    },
+    {
+      "kind": "traffic_light",
+      "x": 4.15,
+      "z": 2.35
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "skyscraper",
+      "city bus",
+      "street lamp"
+    ],
+    "items": [
+      {
+        "query": "skyscraper",
+        "asset_id": 113474981472152,
+        "name": "tall skyscrapers",
+        "creator": "33 dreams",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 875
+      },
+      {
+        "query": "city bus",
+        "asset_id": 101657442016627,
+        "name": "Snowy City Bus Vintage Lantern Background",
+        "creator": "zavur",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 401
+      },
+      {
+        "query": "street lamp",
+        "asset_id": 77640797733418,
+        "name": "Street Lamp Prop",
+        "creator": "Verified Sellers",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1705
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend City Street: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

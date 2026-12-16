@@ -1,0 +1,139 @@
+{
+  "name": "town-square",
+  "display": "Town Square",
+  "emoji": "🏘️",
+  "description": "Houses, fountain and trees in the town centre",
+  "tags": [
+    "town",
+    "home",
+    "mayor"
+  ],
+  "mood": "cheerful",
+  "sky": [
+    "#7ec8ff",
+    "#dff4ff"
+  ],
+  "ground": "#58b368",
+  "props": [
+    {
+      "kind": "house",
+      "x": -3.3,
+      "z": 2.29,
+      "color": "#f4a261",
+      "roof": "#c1121f",
+      "scale": 1.28
+    },
+    {
+      "kind": "house",
+      "x": 3.4,
+      "z": 2.34,
+      "color": "#ffd166",
+      "roof": "#4361ee",
+      "scale": 1.28
+    },
+    {
+      "kind": "house",
+      "x": 0,
+      "z": 2.83,
+      "color": "#f1fa8c",
+      "roof": "#2a9d8f",
+      "scale": 1.28
+    },
+    {
+      "kind": "fountain",
+      "x": 0,
+      "z": 2.15
+    },
+    {
+      "kind": "tree",
+      "x": -2.1,
+      "z": 1.7
+    },
+    {
+      "kind": "tree",
+      "x": 2.2,
+      "z": 1.7
+    },
+    {
+      "kind": "bench",
+      "x": -3.2,
+      "z": 0.9,
+      "color": "#9c6644"
+    },
+    {
+      "kind": "bench",
+      "x": 3.2,
+      "z": 0.9,
+      "color": "#9c6644"
+    },
+    {
+      "kind": "lamp",
+      "x": -4.2,
+      "z": 1.2
+    },
+    {
+      "kind": "lamp",
+      "x": 4.2,
+      "z": 1.2
+    },
+    {
+      "kind": "flower",
+      "x": -1.6,
+      "z": 0.75,
+      "color": "#ff5d8f"
+    },
+    {
+      "kind": "flower",
+      "x": 1.7,
+      "z": 0.75,
+      "color": "#ffd60a"
+    },
+    {
+      "kind": "cloud",
+      "x": 2.8,
+      "z": 4.8,
+      "y": 6.4
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "fountain",
+      "town house",
+      "park bench"
+    ],
+    "items": [
+      {
+        "query": "fountain",
+        "asset_id": 94985398012406,
+        "name": "Misty Future Blue City Fountain Night Background",
+        "creator": "zavur",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 876
+      },
+      {
+        "query": "town house",
+        "asset_id": 78654893641675,
+        "name": "Snowy Winter Old Town City Christmas Background",
+        "creator": "Syveric",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 404
+      },
+      {
+        "query": "park bench",
+        "asset_id": 115661054277910,
+        "name": "Cherry Blossom City Park Bench (White) | Anime",
+        "creator": "The Midnight Veil",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1734
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Town Square: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

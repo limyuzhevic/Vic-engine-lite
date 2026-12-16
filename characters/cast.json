@@ -1,0 +1,2159 @@
+{
+  "ben": {
+    "accessories": [
+      {
+        "asset_id": 119537025570923,
+        "asset_type_id": 41,
+        "cached_bytes": 1508,
+        "catalog_name": "curly brown hair",
+        "color": "#5b3a29",
+        "kind": "hair",
+        "name": "curly brown hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#e0ac86",
+    "body_colors": {
+      "head": "#e0ac86",
+      "left_arm": "#e0ac86",
+      "left_leg": "#d6c7b2",
+      "right_arm": "#e0ac86",
+      "right_leg": "#d6c7b2",
+      "torso": "#ff8a1f"
+    },
+    "display": "Ben",
+    "face": "smile",
+    "hair": "#5b3a29",
+    "hair_style": "curly",
+    "height": 1,
+    "legs": "#d6c7b2",
+    "name": "ben",
+    "outfit": {
+      "bottom": {
+        "color": "#d6c7b2",
+        "shoes": "#ffffff",
+        "style": "shorts"
+      },
+      "top": {
+        "color": "#ff8a1f",
+        "style": "tee"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6460587931,
+      "pants_name": "'grey shorts",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 6456894334,
+      "shirt_name": "Orange T-Shirt.",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#e0ac86",
+    "torso": "#ff8a1f"
+  },
+  "dad": {
+    "accessories": [
+      {
+        "asset_id": 63690008,
+        "asset_type_id": 41,
+        "cached_bytes": 1391,
+        "catalog_name": "Pal Hair",
+        "color": "#7c4a2d",
+        "kind": "hair",
+        "name": "Pal Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#9aa3ad",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#9aa3ad",
+      "left_leg": "#334155",
+      "right_arm": "#9aa3ad",
+      "right_leg": "#334155",
+      "torso": "#9aa3ad"
+    },
+    "display": "Dad",
+    "face": "smile",
+    "hair": "#7c4a2d",
+    "hair_style": "messy",
+    "height": 1.2,
+    "legs": "#334155",
+    "name": "dad",
+    "outfit": {
+      "bottom": {
+        "color": "#334155",
+        "shoes": "#3a2a20",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#9aa3ad",
+        "style": "sweater"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 7718540287,
+      "pants_name": "Dark jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 5163409072,
+      "shirt_name": "Grey Sweater",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "dad",
+    "skin": "#f5cdb0",
+    "torso": "#9aa3ad"
+  },
+  "dad_rain": {
+    "accessories": [
+      {
+        "asset_id": 10934249985,
+        "asset_type_id": 8,
+        "cached_bytes": 1531,
+        "catalog_name": "Rain Protection Hat",
+        "color": "#facc15",
+        "kind": "rain_hat",
+        "name": "Rain Protection Hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#facc15",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#facc15",
+      "left_leg": "#26355f",
+      "right_arm": "#facc15",
+      "right_leg": "#26355f",
+      "torso": "#facc15"
+    },
+    "display": "Dad Rain",
+    "face": "smile",
+    "hair": "#6b4423",
+    "hair_style": "short",
+    "height": 1.2,
+    "legs": "#26355f",
+    "name": "dad_rain",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#3a2a20",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#facc15",
+        "inner": "#eab308",
+        "style": "jacket"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 200181263,
+      "pants_name": "Blue Jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 14919932951,
+      "shirt_name": "yellow raincoat",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "dad in raincoat",
+    "skin": "#f5cdb0",
+    "torso": "#facc15"
+  },
+  "dex": {
+    "accessories": [
+      {
+        "asset_id": 71242032892085,
+        "asset_type_id": 41,
+        "cached_bytes": 1803,
+        "catalog_name": "Blue Hair",
+        "color": "#38bdf8",
+        "kind": "hair",
+        "name": "Blue Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#b91c1c",
+    "body_colors": {
+      "head": "#e0ac86",
+      "left_arm": "#b91c1c",
+      "left_leg": "#111827",
+      "right_arm": "#b91c1c",
+      "right_leg": "#111827",
+      "torso": "#b91c1c"
+    },
+    "display": "Dex",
+    "face": "smile",
+    "hair": "#38bdf8",
+    "hair_style": "long",
+    "height": 1,
+    "legs": "#111827",
+    "name": "dex",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#ffffff",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#b91c1c",
+        "inner": "#111111",
+        "style": "plaid",
+        "trim": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 3890514537,
+      "pants_name": "Black Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 5861582728,
+      "shirt_name": "red jacket",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#e0ac86",
+    "torso": "#b91c1c"
+  },
+  "doctor": {
+    "accessories": [
+      {
+        "asset_id": 11111488248,
+        "asset_type_id": 41,
+        "cached_bytes": 1527,
+        "catalog_name": " Short Black Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": " Short Black Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": null,
+        "color": "#111827",
+        "kind": "stethoscope",
+        "name": "stethoscope",
+        "slot": "neck",
+        "source": "sheet"
+      }
+    ],
+    "arms": "#d6c7b2",
+    "body_colors": {
+      "head": "#c68a5e",
+      "left_arm": "#d6c7b2",
+      "left_leg": "#111827",
+      "right_arm": "#d6c7b2",
+      "right_leg": "#111827",
+      "torso": "#d6c7b2"
+    },
+    "display": "Doctor",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "messy",
+    "height": 1.2,
+    "legs": "#111827",
+    "name": "doctor",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#d6c7b2",
+        "inner": "#2563eb",
+        "style": "coat"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 10270598376,
+      "pants_name": "1940s Plain Black Slacks",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 157847584,
+      "shirt_name": "Doctor Lab Coat",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "doctor",
+    "skin": "#c68a5e",
+    "torso": "#d6c7b2"
+  },
+  "doctor_suit": {
+    "accessories": [
+      {
+        "asset_id": 1081366,
+        "asset_type_id": 8,
+        "cached_bytes": 1546,
+        "catalog_name": "Astronaut Helmet",
+        "color": "#111827",
+        "kind": "helmet",
+        "name": "Astronaut Helmet",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f8fafc",
+    "body_colors": {
+      "head": "#c68a5e",
+      "left_arm": "#f8fafc",
+      "left_leg": "#f1f5f9",
+      "right_arm": "#f8fafc",
+      "right_leg": "#f1f5f9",
+      "torso": "#f8fafc"
+    },
+    "display": "Doctor Suit",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "bald",
+    "height": 1.2,
+    "legs": "#f1f5f9",
+    "name": "doctor_suit",
+    "outfit": {
+      "bottom": {
+        "color": "#f1f5f9",
+        "shoes": "#9ca3af",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#f8fafc",
+        "style": "astronaut",
+        "trim": "#dc2626"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 1705678739,
+      "pants_name": "Astronaut Suit Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 78137308455871,
+      "shirt_name": "Astronaut Suit",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "doctor in space suit",
+    "skin": "#c68a5e",
+    "torso": "#f8fafc"
+  },
+  "fogg": {
+    "accessories": [
+      {
+        "asset_id": 120285082486114,
+        "asset_type_id": 45,
+        "cached_bytes": 1859,
+        "catalog_name": "1.0 Kawaii Pink Bear Mailman Bag",
+        "color": "#f8fafc",
+        "kind": "mail_bag",
+        "name": "1.0 Kawaii Pink Bear Mailman Bag",
+        "opencloud_verified": true,
+        "slot": "front",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 129917196677493,
+        "asset_type_id": 42,
+        "cached_bytes": 1789,
+        "catalog_name": "mustache",
+        "color": "#6b7280",
+        "kind": "mustache",
+        "name": "mustache",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#a8c8ec",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#a8c8ec",
+      "left_leg": "#2e4a7a",
+      "right_arm": "#a8c8ec",
+      "right_leg": "#2e4a7a",
+      "torso": "#a8c8ec"
+    },
+    "display": "Fogg",
+    "face": "smile",
+    "hair": "#d9c7a7",
+    "hair_style": "bald",
+    "height": 1.2,
+    "legs": "#2e4a7a",
+    "name": "fogg",
+    "outfit": {
+      "bottom": {
+        "color": "#2e4a7a",
+        "shoes": "#111111",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#a8c8ec",
+        "style": "shirt_tie",
+        "tie": "#1e3a8a"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 105787465238285,
+      "pants_name": "navy blue pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 109463444481140,
+      "shirt_name": "♡ mail man uniform",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "mailman",
+    "skin": "#f5cdb0",
+    "torso": "#a8c8ec"
+  },
+  "gary": {
+    "accessories": [
+      {
+        "asset_id": 74671705389941,
+        "asset_type_id": 41,
+        "cached_bytes": 1844,
+        "catalog_name": "Jesus Long Hair & Beard",
+        "color": "#5b3a29",
+        "kind": "beard",
+        "name": "Jesus Long Hair & Beard",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 17844708555,
+        "asset_type_id": 41,
+        "cached_bytes": 1781,
+        "catalog_name": "Grey Hair",
+        "color": "#5b3a29",
+        "kind": "hair",
+        "name": "Grey Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#b08968",
+    "body_colors": {
+      "head": "#f2c6a8",
+      "left_arm": "#b08968",
+      "left_leg": "#6b4423",
+      "right_arm": "#b08968",
+      "right_leg": "#6b4423",
+      "torso": "#b08968"
+    },
+    "display": "Gary",
+    "face": "smile",
+    "hair": "#5b3a29",
+    "hair_style": "long_beard",
+    "height": 1.15,
+    "legs": "#6b4423",
+    "name": "gary",
+    "outfit": {
+      "bottom": {
+        "color": "#6b4423",
+        "shoes": "#3a2a20",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#b08968",
+        "style": "stripes",
+        "trim": "#7c4a2d"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 5346881935,
+      "pants_name": "Brown Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 6279185229,
+      "shirt_name": "Old Man Sweater",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "old man",
+    "skin": "#f2c6a8",
+    "torso": "#b08968"
+  },
+  "grandma": {
+    "accessories": [
+      {
+        "asset_id": 101712749746998,
+        "asset_type_id": 41,
+        "cached_bytes": 5484,
+        "catalog_name": "grey silver wispy messy space buns hair",
+        "color": "#9aa3ad",
+        "kind": "hair",
+        "name": "grey silver wispy messy space buns hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 114139072462798,
+        "asset_type_id": 8,
+        "cached_bytes": 1783,
+        "catalog_name": "Round Glasses",
+        "color": "#222222",
+        "kind": "glasses",
+        "name": "Round Glasses",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f8fafc",
+    "body_colors": {
+      "head": "#f2c6a8",
+      "left_arm": "#f8fafc",
+      "left_leg": "#6d5a7e",
+      "right_arm": "#f8fafc",
+      "right_leg": "#6d5a7e",
+      "torso": "#f8fafc"
+    },
+    "display": "Grandma",
+    "face": "smile",
+    "hair": "#9aa3ad",
+    "hair_style": "space_buns",
+    "height": 1.1,
+    "legs": "#6d5a7e",
+    "name": "grandma",
+    "outfit": {
+      "bottom": {
+        "color": "#6d5a7e",
+        "shoes": "#3a2a20",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#f8fafc",
+        "style": "floral",
+        "trim": "#7c9cc4"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 17629378418,
+      "pants_name": "purple long skirt",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 7420745613,
+      "shirt_name": "⋆ grandma's knit cardigan ⋆",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "grandma",
+    "skin": "#f2c6a8",
+    "torso": "#f8fafc"
+  },
+  "holly": {
+    "accessories": [
+      {
+        "asset_id": 5919566275,
+        "asset_type_id": 8,
+        "cached_bytes": 1419,
+        "catalog_name": "Elf Hat",
+        "color": "#15803d",
+        "kind": "elf_hat",
+        "name": "Elf Hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 16768366082,
+        "asset_type_id": 41,
+        "cached_bytes": 1794,
+        "catalog_name": "Cute jumbo braids (red)",
+        "color": "#b91c1c",
+        "kind": "braids",
+        "name": "Cute jumbo braids (red)",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#15803d",
+    "body_colors": {
+      "head": "#edbe98",
+      "left_arm": "#15803d",
+      "left_leg": "#111827",
+      "right_arm": "#15803d",
+      "right_leg": "#111827",
+      "torso": "#15803d"
+    },
+    "display": "Holly",
+    "face": "smile",
+    "hair": "#b91c1c",
+    "hair_style": "braids",
+    "height": 0.95,
+    "legs": "#111827",
+    "name": "holly",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111827",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#15803d",
+        "style": "elf",
+        "trim": "#dc2626"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 13923623581,
+      "pants_name": "Green Skirt -",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 109940303119243,
+      "shirt_name": "chritsmas elf outfit (top)",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "elf girl",
+    "skin": "#edbe98",
+    "torso": "#15803d"
+  },
+  "ivy": {
+    "accessories": [
+      {
+        "asset_id": 12596049503,
+        "asset_type_id": 8,
+        "cached_bytes": 1566,
+        "catalog_name": "Brown Hair Cat Braids",
+        "color": "#111111",
+        "kind": "cat_ears",
+        "name": "Brown Hair Cat Braids",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#134e4a",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#134e4a",
+      "left_leg": "#26355f",
+      "right_arm": "#134e4a",
+      "right_leg": "#26355f",
+      "torso": "#134e4a"
+    },
+    "display": "Ivy",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "cat_ears_hair",
+    "height": 1,
+    "legs": "#26355f",
+    "name": "ivy",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#ffffff",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#134e4a",
+        "style": "hoodie",
+        "trim": "#99f6e4"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 4158128641,
+      "pants_name": "Blue Jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 10837896774,
+      "shirt_name": "Teal Hoodie ",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#f5cdb0",
+    "torso": "#134e4a"
+  },
+  "jax": {
+    "accessories": [
+      {
+        "asset_id": 14603381296,
+        "asset_type_id": 42,
+        "cached_bytes": 2011,
+        "catalog_name": "Blonde Spiky Hair",
+        "color": "#f2c94c",
+        "kind": "hair",
+        "name": "Blonde Spiky Hair",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#2563eb",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#2563eb",
+      "left_leg": "#111827",
+      "right_arm": "#2563eb",
+      "right_leg": "#111827",
+      "torso": "#2563eb"
+    },
+    "display": "Jax",
+    "face": "smile",
+    "hair": "#f2c94c",
+    "hair_style": "spiky",
+    "height": 1,
+    "legs": "#111827",
+    "name": "jax",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#ffffff",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#2563eb",
+        "style": "hoodie",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6432414011,
+      "pants_name": "Dark Grey Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 18454240818,
+      "shirt_name": "❤️😍BLUE JACKET🤩💕",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "popular rival",
+    "skin": "#f5cdb0",
+    "torso": "#2563eb"
+  },
+  "kai": {
+    "accessories": [
+      {
+        "asset_id": 78195816190825,
+        "asset_type_id": 41,
+        "cached_bytes": 1811,
+        "catalog_name": "Black Curly Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Curly Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#d9a514",
+    "body_colors": {
+      "head": "#8d5a3b",
+      "left_arm": "#d9a514",
+      "left_leg": "#26355f",
+      "right_arm": "#d9a514",
+      "right_leg": "#26355f",
+      "torso": "#d9a514"
+    },
+    "display": "Kai",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "curly",
+    "height": 1,
+    "legs": "#26355f",
+    "name": "kai",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#ffffff",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#d9a514",
+        "style": "hoodie",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 4158128641,
+      "pants_name": "Blue Jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 2072082108,
+      "shirt_name": "Yellow Hoodie",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#8d5a3b",
+    "torso": "#d9a514"
+  },
+  "lily": {
+    "accessories": [
+      {
+        "asset_id": 76933646020995,
+        "asset_type_id": 41,
+        "cached_bytes": 1755,
+        "catalog_name": "Swirly Playful Ponytail (Blonde)",
+        "color": "#fde68a",
+        "kind": "hair",
+        "name": "Swirly Playful Ponytail (Blonde)",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f5cdb0",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#f5cdb0",
+      "left_leg": "#f8fafc",
+      "right_arm": "#f5cdb0",
+      "right_leg": "#f8fafc",
+      "torso": "#93c5fd"
+    },
+    "display": "Lily",
+    "face": "smile",
+    "hair": "#fde68a",
+    "hair_style": "long",
+    "height": 1,
+    "legs": "#f8fafc",
+    "name": "lily",
+    "outfit": {
+      "bottom": {
+        "color": "#f8fafc",
+        "shoes": "#ffffff",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#93c5fd",
+        "style": "tee"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6114277502,
+      "pants_name": "pink skirt",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 8128877497,
+      "shirt_name": "Light Blue T-Shirt",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#f5cdb0",
+    "torso": "#93c5fd"
+  },
+  "lunchlady": {
+    "accessories": [
+      {
+        "asset_id": 96968594526885,
+        "asset_type_id": 8,
+        "cached_bytes": 1763,
+        "catalog_name": "Chef Hat",
+        "color": "#ffffff",
+        "kind": "chef_hat",
+        "name": "Chef Hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f8fafc",
+    "body_colors": {
+      "head": "#edbe98",
+      "left_arm": "#f8fafc",
+      "left_leg": "#374151",
+      "right_arm": "#f8fafc",
+      "right_leg": "#374151",
+      "torso": "#f8fafc"
+    },
+    "display": "Lunchlady",
+    "face": "smile",
+    "hair": "#5b3a29",
+    "hair_style": "bun",
+    "height": 1.15,
+    "legs": "#374151",
+    "name": "lunchlady",
+    "outfit": {
+      "bottom": {
+        "color": "#374151",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#f8fafc",
+        "style": "chef",
+        "trim": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 5916135431,
+      "pants_name": "Grey Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 102680784263533,
+      "shirt_name": "Chef Uniform Shirt",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "lunch lady",
+    "skin": "#edbe98",
+    "torso": "#f8fafc"
+  },
+  "mayor": {
+    "accessories": [
+      {
+        "asset_id": 90827338006970,
+        "asset_type_id": 8,
+        "cached_bytes": 1740,
+        "catalog_name": "Top hat",
+        "color": "#111111",
+        "kind": "top_hat",
+        "name": "Top hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#5b21b6",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#5b21b6",
+      "left_leg": "#4c1d95",
+      "right_arm": "#5b21b6",
+      "right_leg": "#4c1d95",
+      "torso": "#5b21b6"
+    },
+    "display": "Mayor",
+    "face": "smile",
+    "hair": "#dddddd",
+    "hair_style": "bald",
+    "height": 1.2,
+    "legs": "#4c1d95",
+    "name": "mayor",
+    "outfit": {
+      "bottom": {
+        "color": "#4c1d95",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#5b21b6",
+        "inner": "#111111",
+        "style": "suit",
+        "tie": "#7c3aed"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 11413256770,
+      "pants_name": "Purple Suit Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 12445683782,
+      "shirt_name": "Purple Suit [+]",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "mayor",
+    "skin": "#f5cdb0",
+    "torso": "#5b21b6"
+  },
+  "mia": {
+    "accessories": [
+      {
+        "asset_id": 6794704014,
+        "asset_type_id": 41,
+        "cached_bytes": 4648,
+        "catalog_name": "Black Ponytail",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Ponytail",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#c68a5e",
+    "body_colors": {
+      "head": "#c68a5e",
+      "left_arm": "#c68a5e",
+      "left_leg": "#7dd3fc",
+      "right_arm": "#c68a5e",
+      "right_leg": "#7dd3fc",
+      "torso": "#ffd23f"
+    },
+    "display": "Mia",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "long",
+    "height": 1,
+    "legs": "#7dd3fc",
+    "name": "mia",
+    "outfit": {
+      "bottom": {
+        "color": "#7dd3fc",
+        "shoes": "#ffffff",
+        "style": "shorts"
+      },
+      "top": {
+        "color": "#ffd23f",
+        "style": "stripes",
+        "trim": "#f59e0b"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6148824386,
+      "pants_name": "blue shorts",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 5048723987,
+      "shirt_name": "Yellow Striped Shirt",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#c68a5e",
+    "torso": "#ffd23f"
+  },
+  "milo": {
+    "accessories": [
+      {
+        "asset_id": 15069727041,
+        "asset_type_id": 41,
+        "cached_bytes": 1727,
+        "catalog_name": "Black Fluffy Curly Afro Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Fluffy Curly Afro Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#8d5a3b",
+    "body_colors": {
+      "head": "#8d5a3b",
+      "left_arm": "#8d5a3b",
+      "left_leg": "#9aa3ad",
+      "right_arm": "#8d5a3b",
+      "right_leg": "#9aa3ad",
+      "torso": "#9333ea"
+    },
+    "display": "Milo",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "afro",
+    "height": 1,
+    "legs": "#9aa3ad",
+    "name": "milo",
+    "outfit": {
+      "bottom": {
+        "color": "#9aa3ad",
+        "shoes": "#ffffff",
+        "style": "shorts"
+      },
+      "top": {
+        "color": "#9333ea",
+        "style": "tee"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 5503593929,
+      "pants_name": "grey shorts",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 9388073549,
+      "shirt_name": "purple t shirt",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#8d5a3b",
+    "torso": "#9333ea"
+  },
+  "mom": {
+    "accessories": [
+      {
+        "asset_id": 14770789212,
+        "asset_type_id": 41,
+        "cached_bytes": 2104,
+        "catalog_name": "Two-Tone Clipped Messy Hair Bun Brown & Blonde",
+        "color": "#5b3a29",
+        "kind": "hair",
+        "name": "Two-Tone Clipped Messy Hair Bun Brown & Blonde",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#0f766e",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#0f766e",
+      "left_leg": "#111827",
+      "right_arm": "#0f766e",
+      "right_leg": "#111827",
+      "torso": "#0f766e"
+    },
+    "display": "Mom",
+    "face": "smile",
+    "hair": "#5b3a29",
+    "hair_style": "bob",
+    "height": 1.16,
+    "legs": "#111827",
+    "name": "mom",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#0f766e",
+        "style": "sweater"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6432414011,
+      "pants_name": "Dark Grey Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 7602647632,
+      "shirt_name": "teal sweater",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "mom",
+    "skin": "#f5cdb0",
+    "torso": "#0f766e"
+  },
+  "mrsclaus": {
+    "accessories": [
+      {
+        "asset_id": 91787485086383,
+        "asset_type_id": 41,
+        "cached_bytes": 1765,
+        "catalog_name": "Messy Soft Anime Hair Buns in White",
+        "color": "#f8fafc",
+        "kind": "hair",
+        "name": "Messy Soft Anime Hair Buns in White",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 84479358119746,
+        "asset_type_id": 42,
+        "cached_bytes": 1809,
+        "catalog_name": "glasses",
+        "color": "#222222",
+        "kind": "glasses",
+        "name": "glasses",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f2c6a8",
+    "body_colors": {
+      "head": "#f2c6a8",
+      "left_arm": "#f2c6a8",
+      "left_leg": "#b91c1c",
+      "right_arm": "#f2c6a8",
+      "right_leg": "#b91c1c",
+      "torso": "#b91c1c"
+    },
+    "display": "Mrsclaus",
+    "face": "smile",
+    "hair": "#f8fafc",
+    "hair_style": "space_buns",
+    "height": 1.15,
+    "legs": "#b91c1c",
+    "name": "mrsclaus",
+    "outfit": {
+      "bottom": {
+        "color": "#b91c1c",
+        "shoes": "#dc2626",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#b91c1c",
+        "style": "santa",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 17889158879,
+      "pants_name": "red skirt ♡",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 78465131082528,
+      "shirt_name": "mrs. claus christmas dress",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "mrs claus",
+    "skin": "#f2c6a8",
+    "torso": "#b91c1c"
+  },
+  "nora": {
+    "accessories": [
+      {
+        "asset_id": 10154313766,
+        "asset_type_id": 41,
+        "cached_bytes": 1515,
+        "catalog_name": "Long Brown Hair",
+        "color": "#5b3a29",
+        "kind": "hair",
+        "name": "Long Brown Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#a855f7",
+    "body_colors": {
+      "head": "#edbe98",
+      "left_arm": "#a855f7",
+      "left_leg": "#26355f",
+      "right_arm": "#a855f7",
+      "right_leg": "#26355f",
+      "torso": "#a855f7"
+    },
+    "display": "Nora",
+    "face": "smile",
+    "hair": "#5b3a29",
+    "hair_style": "long",
+    "height": 1,
+    "legs": "#26355f",
+    "name": "nora",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#ffffff",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#a855f7",
+        "style": "hoodie",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 9328549614,
+      "pants_name": "dark blue jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 11730984257,
+      "shirt_name": "purple hoodie",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "best friend",
+    "skin": "#edbe98",
+    "torso": "#a855f7"
+  },
+  "pip": {
+    "accessories": [
+      {
+        "asset_id": 89711929575333,
+        "asset_type_id": 8,
+        "cached_bytes": 5527,
+        "catalog_name": "Elf Hat",
+        "color": "#15803d",
+        "kind": "elf_hat",
+        "name": "Elf Hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#15803d",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#15803d",
+      "left_leg": "#b91c1c",
+      "right_arm": "#15803d",
+      "right_leg": "#b91c1c",
+      "torso": "#15803d"
+    },
+    "display": "Pip",
+    "face": "smile",
+    "hair": "#7c4a2d",
+    "hair_style": "short",
+    "height": 0.9,
+    "legs": "#b91c1c",
+    "name": "pip",
+    "outfit": {
+      "bottom": {
+        "color": "#b91c1c",
+        "shoes": "#15803d",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#15803d",
+        "style": "elf",
+        "trim": "#dc2626"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 232999862,
+      "pants_name": "Red Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 82452837507677,
+      "shirt_name": "Elf Christmas Holiday Green Belt Top Shirt [ + ]",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "elf boy",
+    "skin": "#f5cdb0",
+    "torso": "#15803d"
+  },
+  "pizza_guy": {
+    "accessories": [
+      {
+        "asset_id": 95848089772705,
+        "asset_type_id": 8,
+        "cached_bytes": 1835,
+        "catalog_name": "Red Cap",
+        "color": "#dc2626",
+        "kind": "cap",
+        "name": "Red Cap",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 18612807700,
+        "asset_type_id": 42,
+        "cached_bytes": 1821,
+        "catalog_name": "Long Realistic Tactical Beard (Brown)",
+        "color": "#5b3a29",
+        "kind": "beard",
+        "name": "Long Realistic Tactical Beard (Brown)",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#e0ac69",
+    "body_colors": {
+      "head": "#e0ac69",
+      "left_arm": "#e0ac69",
+      "left_leg": "#111827",
+      "right_arm": "#e0ac69",
+      "right_leg": "#111827",
+      "torso": "#dc2626"
+    },
+    "display": "Pizza Guy",
+    "face": "smile",
+    "hair": "#3a2a1a",
+    "hair_style": "short",
+    "height": 1.2,
+    "legs": "#111827",
+    "name": "pizza_guy",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#dc2626",
+        "style": "tee"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 12701289276,
+      "pants_name": "Black pants 👖",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 4094289630,
+      "shirt_name": "Pizza Delivery Shirt",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "pizza guy",
+    "skin": "#e0ac69",
+    "torso": "#dc2626"
+  },
+  "principal": {
+    "accessories": [
+      {
+        "asset_id": 15280099803,
+        "asset_type_id": 41,
+        "cached_bytes": 1803,
+        "catalog_name": "Black Buzz Cut Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Buzz Cut Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 86095903432829,
+        "asset_type_id": 42,
+        "cached_bytes": 5472,
+        "catalog_name": "Grey Officer Mustache",
+        "color": "#6b7280",
+        "kind": "mustache",
+        "name": "Grey Officer Mustache",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#111827",
+    "body_colors": {
+      "head": "#a9714b",
+      "left_arm": "#111827",
+      "left_leg": "#111827",
+      "right_arm": "#111827",
+      "right_leg": "#111827",
+      "torso": "#111827"
+    },
+    "display": "Principal",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "buzz",
+    "height": 1.25,
+    "legs": "#111827",
+    "name": "principal",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#111827",
+        "inner": "#ffffff",
+        "style": "suit",
+        "tie": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 5330985959,
+      "pants_name": "Black Suit Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 11871465972,
+      "shirt_name": "[+] Black Suit",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "principal",
+    "skin": "#a9714b",
+    "torso": "#111827"
+  },
+  "red": {
+    "accessories": [
+      {
+        "asset_id": 6413944746,
+        "asset_type_id": 8,
+        "cached_bytes": 1480,
+        "catalog_name": "Red Bear Beanie",
+        "color": "#dc2626",
+        "kind": "beanie",
+        "name": "Red Bear Beanie",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 10376960504,
+        "asset_type_id": 41,
+        "cached_bytes": 1494,
+        "catalog_name": "Brown Messy Hair",
+        "color": "#7c4a2d",
+        "kind": "hair",
+        "name": "Brown Messy Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#dc2626",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#dc2626",
+      "left_leg": "#26355f",
+      "right_arm": "#dc2626",
+      "right_leg": "#26355f",
+      "torso": "#dc2626"
+    },
+    "display": "Red",
+    "face": "smile",
+    "hair": "#7c4a2d",
+    "hair_style": "messy",
+    "height": 1,
+    "legs": "#26355f",
+    "name": "red",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#f4f4f4",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#dc2626",
+        "style": "sweater"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 4158128641,
+      "pants_name": "Blue Jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 18276582793,
+      "shirt_name": "Red Sweater",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "main kid",
+    "skin": "#f5cdb0",
+    "torso": "#dc2626"
+  },
+  "remy": {
+    "accessories": [
+      {
+        "asset_id": 139952763739095,
+        "asset_type_id": 41,
+        "cached_bytes": 1774,
+        "catalog_name": "Black Messy Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Messy Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#c2410c",
+    "body_colors": {
+      "head": "#c68a5e",
+      "left_arm": "#c2410c",
+      "left_leg": "#334155",
+      "right_arm": "#c2410c",
+      "right_leg": "#334155",
+      "torso": "#c2410c"
+    },
+    "display": "Remy",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "messy",
+    "height": 1,
+    "legs": "#334155",
+    "name": "remy",
+    "outfit": {
+      "bottom": {
+        "color": "#334155",
+        "shoes": "#ffffff",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#c2410c",
+        "style": "hoodie",
+        "trim": "#ffedd5"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 7718540287,
+      "pants_name": "Dark jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 111535754004816,
+      "shirt_name": "orange hoodie",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "main kid",
+    "skin": "#c68a5e",
+    "torso": "#c2410c"
+  },
+  "rosa": {
+    "accessories": [],
+    "arms": "#f8fafc",
+    "body_colors": {
+      "head": "#c68a5e",
+      "left_arm": "#f8fafc",
+      "left_leg": "#111827",
+      "right_arm": "#f8fafc",
+      "right_leg": "#111827",
+      "torso": "#f8fafc"
+    },
+    "display": "Rosa",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "long",
+    "height": 1.1,
+    "legs": "#111827",
+    "name": "rosa",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#ffffff",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#f8fafc",
+        "style": "crop",
+        "trim": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 3890514537,
+      "pants_name": "Black Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 6384205519,
+      "shirt_name": "☆ grey collared sweater (women's) ☆",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "remy mom",
+    "skin": "#c68a5e",
+    "torso": "#f8fafc"
+  },
+  "santa": {
+    "accessories": [
+      {
+        "asset_id": 115390884320053,
+        "asset_type_id": 8,
+        "cached_bytes": 1803,
+        "catalog_name": "♡ santa hat",
+        "color": "#b91c1c",
+        "kind": "santa_hat",
+        "name": "♡ santa hat",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 9343077757,
+        "asset_type_id": 42,
+        "cached_bytes": 1512,
+        "catalog_name": "Whitebeard",
+        "color": "#f8fafc",
+        "kind": "beard",
+        "name": "Whitebeard",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#b91c1c",
+    "body_colors": {
+      "head": "#f2c6a8",
+      "left_arm": "#b91c1c",
+      "left_leg": "#b91c1c",
+      "right_arm": "#b91c1c",
+      "right_leg": "#b91c1c",
+      "torso": "#b91c1c"
+    },
+    "display": "Santa",
+    "face": "smile",
+    "hair": "#f8fafc",
+    "hair_style": "long_beard",
+    "height": 1.2,
+    "legs": "#b91c1c",
+    "name": "santa",
+    "outfit": {
+      "bottom": {
+        "color": "#b91c1c",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#b91c1c",
+        "style": "santa",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 116184411151787,
+      "pants_name": "santa pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 11468133809,
+      "shirt_name": "Santa Suit 🧑‍🎄",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "santa",
+    "skin": "#f2c6a8",
+    "torso": "#b91c1c"
+  },
+  "secret_agent": {
+    "accessories": [
+      {
+        "asset_id": 12568819444,
+        "asset_type_id": 42,
+        "cached_bytes": 1723,
+        "catalog_name": "Sunglasses",
+        "color": "#050505",
+        "kind": "sunglasses",
+        "name": "Sunglasses",
+        "opencloud_verified": true,
+        "slot": "face_accessory",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 4684658997,
+        "asset_type_id": 8,
+        "cached_bytes": 1180,
+        "catalog_name": "Secret Service Earpiece",
+        "color": "#111111",
+        "kind": "earpiece",
+        "name": "Secret Service Earpiece",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": null,
+        "color": "#e3b341",
+        "kind": "badge",
+        "name": "Agent badge",
+        "slot": "back",
+        "source": "designed"
+      }
+    ],
+    "arms": "#111827",
+    "body_colors": {
+      "head": "#e0ac86",
+      "left_arm": "#111827",
+      "left_leg": "#111827",
+      "right_arm": "#111827",
+      "right_leg": "#111827",
+      "torso": "#111827"
+    },
+    "display": "Secret Agent",
+    "face": "serious",
+    "hair": "#111111",
+    "hair_style": "slick",
+    "height": 1.18,
+    "legs": "#111827",
+    "name": "secret_agent",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#050505",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#111827",
+        "inner": "#ffffff",
+        "style": "suit",
+        "tie": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": null,
+      "shirt_asset_id": 11182485842,
+      "shirt_name": "Black Suit",
+      "shirt_opencloud_verified": true,
+      "source": "Roblox catalog"
+    },
+    "role": "secret agent",
+    "skin": "#e0ac86",
+    "torso": "#111827"
+  },
+  "skye": {
+    "accessories": [
+      {
+        "asset_id": 5645317235,
+        "asset_type_id": 41,
+        "cached_bytes": 1169,
+        "catalog_name": "Blonde Long Hair",
+        "color": "#f2c94c",
+        "kind": "hair",
+        "name": "Blonde Long Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 13395037201,
+        "asset_type_id": 8,
+        "cached_bytes": 5123,
+        "catalog_name": "Sunglasses on Head Grey",
+        "color": "#111111",
+        "kind": "sunglasses_head",
+        "name": "Sunglasses on Head Grey",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#edbe98",
+    "body_colors": {
+      "head": "#edbe98",
+      "left_arm": "#edbe98",
+      "left_leg": "#f8fafc",
+      "right_arm": "#edbe98",
+      "right_leg": "#f8fafc",
+      "torso": "#fef3c7"
+    },
+    "display": "Skye",
+    "face": "smile",
+    "hair": "#f2c94c",
+    "hair_style": "long",
+    "height": 1,
+    "legs": "#f8fafc",
+    "name": "skye",
+    "outfit": {
+      "bottom": {
+        "color": "#f8fafc",
+        "shoes": "#111111",
+        "style": "shorts"
+      },
+      "top": {
+        "color": "#fef3c7",
+        "style": "crop",
+        "trim": "#d6c7b2"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 8248059522,
+      "pants_name": "white skirt",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 119730475199863,
+      "shirt_name": "pink crop top",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "influencer girl",
+    "skin": "#edbe98",
+    "torso": "#fef3c7"
+  },
+  "teacher": {
+    "accessories": [
+      {
+        "asset_id": 14921100234,
+        "asset_type_id": 41,
+        "cached_bytes": 1800,
+        "catalog_name": "Short Grey Anime Hair",
+        "color": "#9aa3ad",
+        "kind": "hair",
+        "name": "Short Grey Anime Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 82104552249669,
+        "asset_type_id": 8,
+        "cached_bytes": 1817,
+        "catalog_name": "glasses",
+        "color": "#222222",
+        "kind": "glasses",
+        "name": "glasses",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f8fafc",
+    "body_colors": {
+      "head": "#e0ac86",
+      "left_arm": "#f8fafc",
+      "left_leg": "#111827",
+      "right_arm": "#f8fafc",
+      "right_leg": "#111827",
+      "torso": "#f8fafc"
+    },
+    "display": "Teacher",
+    "face": "smile",
+    "hair": "#9aa3ad",
+    "hair_style": "spiky",
+    "height": 1.2,
+    "legs": "#111827",
+    "name": "teacher",
+    "outfit": {
+      "bottom": {
+        "color": "#111827",
+        "shoes": "#111111",
+        "style": "slacks"
+      },
+      "top": {
+        "color": "#f8fafc",
+        "style": "shirt_tie",
+        "tie": "#111111"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 6432414011,
+      "pants_name": "Dark Grey Pants",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 126462784559736,
+      "shirt_name": "white shirt tie",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "teacher",
+    "skin": "#e0ac86",
+    "torso": "#f8fafc"
+  },
+  "tess": {
+    "accessories": [
+      {
+        "asset_id": 74692916709346,
+        "asset_type_id": 41,
+        "cached_bytes": 1830,
+        "catalog_name": "Short Layered Anime Girl Bob Hair (Red)",
+        "color": "#b91c1c",
+        "kind": "hair",
+        "name": "Short Layered Anime Girl Bob Hair (Red)",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 114139072462798,
+        "asset_type_id": 8,
+        "cached_bytes": 1783,
+        "catalog_name": "Round Glasses",
+        "color": "#222222",
+        "kind": "glasses",
+        "name": "Round Glasses",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#365314",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#365314",
+      "left_leg": "#fef3c7",
+      "right_arm": "#365314",
+      "right_leg": "#fef3c7",
+      "torso": "#365314"
+    },
+    "display": "Tess",
+    "face": "smile",
+    "hair": "#b91c1c",
+    "hair_style": "bob",
+    "height": 1,
+    "legs": "#fef3c7",
+    "name": "tess",
+    "outfit": {
+      "bottom": {
+        "color": "#fef3c7",
+        "shoes": "#ffffff",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#365314",
+        "style": "stripes",
+        "trim": "#111827"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 14206300236,
+      "pants_name": "navy skirt",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 15229554015,
+      "shirt_name": "Green sweater ",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "quiet girl",
+    "skin": "#f5cdb0",
+    "torso": "#365314"
+  },
+  "theo": {
+    "accessories": [
+      {
+        "asset_id": 106533599599015,
+        "asset_type_id": 41,
+        "cached_bytes": 1857,
+        "catalog_name": "Black Short Hair",
+        "color": "#111111",
+        "kind": "hair",
+        "name": "Black Short Hair",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      },
+      {
+        "asset_id": 106851539565182,
+        "asset_type_id": 8,
+        "cached_bytes": 1814,
+        "catalog_name": "Round Glasses",
+        "color": "#222222",
+        "kind": "glasses",
+        "name": "Round Glasses",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#22c55e",
+    "body_colors": {
+      "head": "#8d5a3b",
+      "left_arm": "#22c55e",
+      "left_leg": "#56719e",
+      "right_arm": "#22c55e",
+      "right_leg": "#56719e",
+      "torso": "#22c55e"
+    },
+    "display": "Theo",
+    "face": "smile",
+    "hair": "#111111",
+    "hair_style": "short",
+    "height": 1,
+    "legs": "#56719e",
+    "name": "theo",
+    "outfit": {
+      "bottom": {
+        "color": "#56719e",
+        "shoes": "#111827",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#22c55e",
+        "style": "hoodie",
+        "trim": "#ffffff"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 9343030936,
+      "pants_name": "*ੈ✩Blue Jeans",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 5526663942,
+      "shirt_name": "Green Hoodie",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "shy kid",
+    "skin": "#8d5a3b",
+    "torso": "#22c55e"
+  },
+  "vic": {
+    "accessories": [
+      {
+        "asset_id": 14819064228,
+        "asset_type_id": 8,
+        "cached_bytes": 6265,
+        "catalog_name": "Green Cat Ears",
+        "color": "#22a06b",
+        "kind": "cat_ears",
+        "name": "Green Cat Ears",
+        "opencloud_verified": true,
+        "slot": "hat",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#22a06b",
+    "body_colors": {
+      "head": "#f5cd30",
+      "left_arm": "#22a06b",
+      "left_leg": "#26355f",
+      "right_arm": "#22a06b",
+      "right_leg": "#26355f",
+      "torso": "#22a06b"
+    },
+    "display": "Vic",
+    "face": "smile",
+    "hair": "#3a2a1a",
+    "hair_style": "messy",
+    "height": 1.05,
+    "legs": "#26355f",
+    "name": "vic",
+    "outfit": {
+      "bottom": {
+        "color": "#26355f",
+        "shoes": "#ffffff",
+        "style": "jeans"
+      },
+      "top": {
+        "color": "#22a06b",
+        "inner": "#14532d",
+        "style": "hoodie",
+        "trim": "#bbf7d0"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": null,
+      "shirt_asset_id": null,
+      "source": "VicX hero look + Roblox catalog cat ears"
+    },
+    "role": "main character",
+    "skin": "#f5cd30",
+    "torso": "#22a06b"
+  },
+  "zoe": {
+    "accessories": [
+      {
+        "asset_id": 82563746282309,
+        "asset_type_id": 41,
+        "cached_bytes": 5474,
+        "catalog_name": "Pink Hair Buns",
+        "color": "#f9a8d4",
+        "kind": "hair",
+        "name": "Pink Hair Buns",
+        "opencloud_verified": true,
+        "slot": "hair",
+        "source": "opencloud"
+      }
+    ],
+    "arms": "#f9a8d4",
+    "body_colors": {
+      "head": "#f5cdb0",
+      "left_arm": "#f9a8d4",
+      "left_leg": "#f8fafc",
+      "right_arm": "#f9a8d4",
+      "right_leg": "#f8fafc",
+      "torso": "#f9a8d4"
+    },
+    "display": "Zoe",
+    "face": "smile",
+    "hair": "#f9a8d4",
+    "hair_style": "space_buns",
+    "height": 1,
+    "legs": "#f8fafc",
+    "name": "zoe",
+    "outfit": {
+      "bottom": {
+        "color": "#f8fafc",
+        "shoes": "#f9a8d4",
+        "style": "skirt"
+      },
+      "top": {
+        "color": "#f9a8d4",
+        "style": "sweater"
+      }
+    },
+    "roblox": {
+      "opencloud_key_connected": true,
+      "pants_asset_id": 7183105222,
+      "pants_name": "purple skirt",
+      "pants_opencloud_verified": true,
+      "shirt_asset_id": 5758521776,
+      "shirt_name": "pink sweater",
+      "shirt_opencloud_verified": true,
+      "source": "vic-engine sets + sheet IMG_6679.jpeg R6"
+    },
+    "role": "classmate",
+    "skin": "#f5cdb0",
+    "torso": "#f9a8d4"
+  }
+}

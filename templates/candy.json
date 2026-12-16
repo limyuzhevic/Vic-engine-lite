@@ -1,0 +1,136 @@
+{
+  "name": "candy",
+  "display": "Candy Land",
+  "emoji": "🍭",
+  "description": "Lollipops, candy canes and a gingerbread house",
+  "tags": [
+    "candy",
+    "sweet",
+    "pink"
+  ],
+  "mood": "sweet",
+  "sky": [
+    "#ffc8dd",
+    "#fff0f6"
+  ],
+  "ground": "#ffafcc",
+  "props": [
+    {
+      "kind": "house",
+      "x": 0,
+      "z": 2.62,
+      "color": "#b08968",
+      "roof": "#ff5d8f",
+      "scale": 1.28
+    },
+    {
+      "kind": "lollipop",
+      "x": -4.0,
+      "z": 2.2,
+      "color": "#e63946",
+      "accent": "#ffffff",
+      "scale": 1.35
+    },
+    {
+      "kind": "lollipop",
+      "x": 4.0,
+      "z": 2.2,
+      "color": "#4361ee",
+      "accent": "#ffd60a",
+      "scale": 1.35
+    },
+    {
+      "kind": "candy_cane",
+      "x": -2.2,
+      "z": 1.25,
+      "color": "#e63946"
+    },
+    {
+      "kind": "candy_cane",
+      "x": 2.3,
+      "z": 1.25,
+      "color": "#2ec4b6"
+    },
+    {
+      "kind": "candy",
+      "x": -4.3,
+      "z": 1.0,
+      "color": "#9b5de5",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "candy",
+      "x": 4.3,
+      "z": 1.0,
+      "color": "#fb8500",
+      "accent": "#ffffff"
+    },
+    {
+      "kind": "path",
+      "x": 0,
+      "z": 1.45,
+      "w": 1.7,
+      "d": 3.2,
+      "color": "#ffffff"
+    },
+    {
+      "kind": "flower",
+      "x": -1.5,
+      "z": 0.8,
+      "color": "#ff5d8f"
+    },
+    {
+      "kind": "flower",
+      "x": 1.6,
+      "z": 0.8,
+      "color": "#9b5de5"
+    },
+    {
+      "kind": "cloud",
+      "x": 2.9,
+      "z": 4.9,
+      "y": 6.5
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "lollipop",
+      "candy cane",
+      "gingerbread house"
+    ],
+    "items": [
+      {
+        "query": "lollipop",
+        "asset_id": 138312638331702,
+        "name": "Lollipop",
+        "creator": "Sameer_Panther",
+        "asset_type_id": 42,
+        "opencloud_verified": true,
+        "cached_bytes": 5458
+      },
+      {
+        "query": "candy cane",
+        "asset_id": 129847796253788,
+        "name": "Candy Cane",
+        "creator": "Epic's UGC",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5530
+      },
+      {
+        "query": "gingerbread house",
+        "asset_id": 134458052649135,
+        "name": "Gingerbread House",
+        "creator": "the legends of the present",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1557
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Candy Land: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

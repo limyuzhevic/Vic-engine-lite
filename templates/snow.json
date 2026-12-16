@@ -1,0 +1,148 @@
+{
+  "name": "snow",
+  "display": "Snow Town",
+  "emoji": "❄️",
+  "description": "Snowy houses, pines, snowman and falling snow",
+  "tags": [
+    "snow",
+    "winter",
+    "christmas"
+  ],
+  "mood": "winter",
+  "sky": [
+    "#caf0f8",
+    "#ffffff"
+  ],
+  "ground": "#edf6f9",
+  "props": [
+    {
+      "kind": "house",
+      "x": -3.3,
+      "z": 2.34,
+      "color": "#f8f9fa",
+      "roof": "#e63946",
+      "scale": 1.28
+    },
+    {
+      "kind": "house",
+      "x": 3.4,
+      "z": 2.34,
+      "color": "#caf0f8",
+      "roof": "#4361ee",
+      "scale": 1.28
+    },
+    {
+      "kind": "pine",
+      "x": -1.7,
+      "z": 2.29,
+      "color": "#1b4332",
+      "snow": true,
+      "scale": 1.28
+    },
+    {
+      "kind": "pine",
+      "x": 1.8,
+      "z": 2.29,
+      "color": "#1b4332",
+      "snow": true,
+      "scale": 1.28
+    },
+    {
+      "kind": "pine",
+      "x": -4.5,
+      "z": 1.9,
+      "color": "#2d6a4f",
+      "snow": true
+    },
+    {
+      "kind": "pine",
+      "x": 4.5,
+      "z": 1.9,
+      "color": "#2d6a4f",
+      "snow": true
+    },
+    {
+      "kind": "snowman",
+      "x": 2.85,
+      "z": 1.15,
+      "color": "#e63946"
+    },
+    {
+      "kind": "snow",
+      "x": -2.6,
+      "z": 2.2,
+      "y": 3.2,
+      "color": "#ffffff"
+    },
+    {
+      "kind": "snow",
+      "x": 0.4,
+      "z": 2.01,
+      "y": 4.0,
+      "color": "#ffffff"
+    },
+    {
+      "kind": "lamp",
+      "x": -3.6,
+      "z": 0.9
+    },
+    {
+      "kind": "path",
+      "x": 0,
+      "z": 1.4,
+      "w": 1.7,
+      "d": 3.0,
+      "color": "#dee2e6"
+    },
+    {
+      "kind": "mountain",
+      "x": 0,
+      "z": 3.33,
+      "w": 3.4,
+      "h": 2.8,
+      "color": "#90e0ef",
+      "scale": 1.28
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "snowman",
+      "christmas tree",
+      "snowflake"
+    ],
+    "items": [
+      {
+        "query": "snowman",
+        "asset_id": 15515921527,
+        "name": "Snowman",
+        "creator": "tapgc",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1771
+      },
+      {
+        "query": "christmas tree",
+        "asset_id": 15295471181,
+        "name": "Christmas Tree",
+        "creator": "Record",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 5453
+      },
+      {
+        "query": "snowflake",
+        "asset_id": 126871685169744,
+        "name": "Snowflake",
+        "creator": "REQ's Stuff",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1543
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Snow Town: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

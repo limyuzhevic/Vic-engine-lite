@@ -1,0 +1,139 @@
+{
+  "name": "spooky-school",
+  "display": "Spooky School",
+  "emoji": "👻",
+  "description": "Haunted school at night with dead pines and moon",
+  "tags": [
+    "spooky",
+    "halloween",
+    "night"
+  ],
+  "mood": "spooky",
+  "sky": [
+    "#10002b",
+    "#3c096c"
+  ],
+  "ground": "#343a40",
+  "props": [
+    {
+      "kind": "school",
+      "x": 0,
+      "z": 2.62,
+      "w": 5.2,
+      "h": 3.0,
+      "d": 1.6,
+      "color": "#5a189a",
+      "roof": "#10002b",
+      "accent": "#ffd60a",
+      "scale": 1.28
+    },
+    {
+      "kind": "pine",
+      "x": -3.8,
+      "z": 2.3,
+      "color": "#1b263b"
+    },
+    {
+      "kind": "pine",
+      "x": 3.8,
+      "z": 2.3,
+      "color": "#1b263b"
+    },
+    {
+      "kind": "moon",
+      "x": 3.9,
+      "z": 3.28,
+      "y": 5.0,
+      "w": 0.6,
+      "color": "#f8f9fa"
+    },
+    {
+      "kind": "fence",
+      "x": 0,
+      "z": 1.5,
+      "w": 8,
+      "color": "#212529"
+    },
+    {
+      "kind": "lamp",
+      "x": -3.0,
+      "z": 1.0
+    },
+    {
+      "kind": "lamp",
+      "x": 3.0,
+      "z": 1.0
+    },
+    {
+      "kind": "rock",
+      "x": -2.1,
+      "z": 0.95,
+      "w": 0.8,
+      "h": 0.85,
+      "color": "#6c757d"
+    },
+    {
+      "kind": "rock",
+      "x": 2.2,
+      "z": 0.9,
+      "w": 0.7,
+      "h": 0.7,
+      "color": "#495057"
+    },
+    {
+      "kind": "portal",
+      "x": 0,
+      "z": 1.96,
+      "y": 3.9,
+      "color": "#9b5de5"
+    },
+    {
+      "kind": "stars",
+      "x": -2.6,
+      "z": 2.89,
+      "y": 4.5,
+      "color": "#ffffff"
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "haunted house",
+      "ghost",
+      "pumpkin"
+    ],
+    "items": [
+      {
+        "query": "haunted house",
+        "asset_id": 71235092089644,
+        "name": "Haunted House ",
+        "creator": "curious oddities",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1747
+      },
+      {
+        "query": "ghost",
+        "asset_id": 121485051252454,
+        "name": "Ghost ",
+        "creator": "iNyaNeko",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 5491
+      },
+      {
+        "query": "pumpkin",
+        "asset_id": 14760357601,
+        "name": "Pumpkin",
+        "creator": "8O8 x Crowds",
+        "asset_type_id": 8,
+        "opencloud_verified": true,
+        "cached_bytes": 1980
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Spooky School: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

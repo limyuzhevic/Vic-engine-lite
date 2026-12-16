@@ -1,0 +1,12 @@
+{
+  "title": "The secret agent is our teacher?!",
+  "set": "town-square",
+  "cast": ["vic", "teacher", "secret_agent", "mayor"],
+  "lines": [
+    {"speaker": "vic", "text": "Teacher, why are you wearing sunglasses indoors?", "action": "wave"},
+    {"speaker": "secret_agent", "text": "I am not a teacher. I was never here.", "react": {"mayor": "fall"}},
+    {"speaker": "teacher", "text": "Class, please ignore the secret agent.", "action": "point"},
+    {"speaker": "mayor", "text": "I saw nothing! Town secret!", "action": "jump"},
+    {"speaker": "vic", "text": "Best school day ever!", "action": "dance"}
+  ]
+}

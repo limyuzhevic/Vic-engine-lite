@@ -1,0 +1,144 @@
+{
+  "name": "park",
+  "display": "Park",
+  "emoji": "🌳",
+  "description": "Playground park with slide, swings, trees and fountain",
+  "tags": [
+    "park",
+    "play",
+    "outside"
+  ],
+  "mood": "playful",
+  "sky": [
+    "#8ecae6",
+    "#e0fbfc"
+  ],
+  "ground": "#57cc99",
+  "props": [
+    {
+      "kind": "tree",
+      "x": -3.9,
+      "z": 2.17,
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": 3.9,
+      "z": 2.17,
+      "scale": 1.28
+    },
+    {
+      "kind": "tree",
+      "x": 0,
+      "z": 2.83,
+      "scale": 1.28
+    },
+    {
+      "kind": "slide",
+      "x": -3.7,
+      "z": 1.55,
+      "color": "#e63946",
+      "accent": "#ffd60a"
+    },
+    {
+      "kind": "swing",
+      "x": 3.7,
+      "z": 1.7,
+      "color": "#ffd60a"
+    },
+    {
+      "kind": "fountain",
+      "x": 0,
+      "z": 1.96
+    },
+    {
+      "kind": "bench",
+      "x": -3.5,
+      "z": 0.9,
+      "color": "#9c6644"
+    },
+    {
+      "kind": "bench",
+      "x": 3.5,
+      "z": 0.9,
+      "color": "#9c6644"
+    },
+    {
+      "kind": "path",
+      "x": 0,
+      "z": 1.35,
+      "w": 1.7,
+      "d": 3.2,
+      "color": "#e9d8a6"
+    },
+    {
+      "kind": "flower",
+      "x": -1.7,
+      "z": 0.8,
+      "color": "#ff5d8f"
+    },
+    {
+      "kind": "flower",
+      "x": 1.8,
+      "z": 0.8,
+      "color": "#9b5de5"
+    },
+    {
+      "kind": "bush",
+      "x": -2.0,
+      "z": 2.0
+    },
+    {
+      "kind": "bush",
+      "x": 2.0,
+      "z": 2.0
+    },
+    {
+      "kind": "cloud",
+      "x": 3.0,
+      "z": 5.0,
+      "y": 6.6
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "playground slide",
+      "swing",
+      "park bench"
+    ],
+    "items": [
+      {
+        "query": "playground slide",
+        "asset_id": 14932682607,
+        "name": "Me when roblox mods let all my items slide",
+        "creator": "UGCEES",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1824
+      },
+      {
+        "query": "swing",
+        "asset_id": 76955828973595,
+        "name": "Swing",
+        "creator": ".Only Emotes",
+        "asset_type_id": 61,
+        "opencloud_verified": true,
+        "cached_bytes": 468
+      },
+      {
+        "query": "park bench",
+        "asset_id": 115661054277910,
+        "name": "Cherry Blossom City Park Bench (White) | Anime",
+        "creator": "The Midnight Veil",
+        "asset_type_id": 46,
+        "opencloud_verified": true,
+        "cached_bytes": 1734
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Park: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

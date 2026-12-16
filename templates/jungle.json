@@ -1,0 +1,138 @@
+{
+  "name": "jungle",
+  "display": "Jungle",
+  "emoji": "🌴",
+  "description": "Dense jungle trees, vines, rocks and a waterfall rock",
+  "tags": [
+    "jungle",
+    "wild",
+    "adventure"
+  ],
+  "mood": "wild",
+  "sky": [
+    "#95d5b2",
+    "#d8f3dc"
+  ],
+  "ground": "#2d6a4f",
+  "props": [
+    {
+      "kind": "jungle_tree",
+      "x": -3.7,
+      "z": 2.17,
+      "color": "#1b4332",
+      "scale": 1.28
+    },
+    {
+      "kind": "jungle_tree",
+      "x": 3.7,
+      "z": 2.23,
+      "color": "#2d6a4f",
+      "scale": 1.28
+    },
+    {
+      "kind": "jungle_tree",
+      "x": 0,
+      "z": 2.78,
+      "color": "#40916c",
+      "scale": 1.28
+    },
+    {
+      "kind": "palm",
+      "x": -2.0,
+      "z": 2.34
+    },
+    {
+      "kind": "palm",
+      "x": 2.1,
+      "z": 2.4
+    },
+    {
+      "kind": "rock",
+      "x": -3.4,
+      "z": 1.25,
+      "w": 1.5,
+      "h": 1.5,
+      "color": "#6c757d"
+    },
+    {
+      "kind": "box",
+      "x": -3.4,
+      "z": 1.05,
+      "w": 0.55,
+      "h": 1.5,
+      "d": 0.2,
+      "color": "#48cae4"
+    },
+    {
+      "kind": "bush",
+      "x": -1.8,
+      "z": 1.0
+    },
+    {
+      "kind": "bush",
+      "x": 1.9,
+      "z": 1.0
+    },
+    {
+      "kind": "flower",
+      "x": -2.7,
+      "z": 0.75,
+      "color": "#ff5d8f"
+    },
+    {
+      "kind": "flower",
+      "x": 2.8,
+      "z": 0.75,
+      "color": "#ffd60a"
+    },
+    {
+      "kind": "path",
+      "x": 0,
+      "z": 1.4,
+      "w": 1.6,
+      "d": 3.0,
+      "color": "#b08968"
+    }
+  ],
+  "roblox": {
+    "source": "opencloud+procedural",
+    "queries": [
+      "jungle tree",
+      "waterfall",
+      "banana"
+    ],
+    "items": [
+      {
+        "query": "jungle tree",
+        "asset_id": 17900072539,
+        "name": "3.0 Gold Jungle Nails",
+        "creator": "ForeverUp",
+        "asset_type_id": 67,
+        "opencloud_verified": true,
+        "cached_bytes": 6440
+      },
+      {
+        "query": "waterfall",
+        "asset_id": 103958971518853,
+        "name": "Waterfall",
+        "creator": "Meep Designs",
+        "asset_type_id": 92,
+        "opencloud_verified": true,
+        "cached_bytes": 407
+      },
+      {
+        "query": "banana",
+        "asset_id": 113080434836070,
+        "name": "Banana",
+        "creator": "Cloudnine UGC",
+        "asset_type_id": 44,
+        "opencloud_verified": true,
+        "cached_bytes": 5565
+      }
+    ]
+  },
+  "ai": {
+    "can_extend": true,
+    "prompt_hint": "Extend Jungle: add props with kinds from templates/schema.json, keep cast area z<1 clear."
+  }
+}

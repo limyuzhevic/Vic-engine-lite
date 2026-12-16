@@ -54,7 +54,7 @@ std::vector<std::string> castNames(const Value& script){
 int currentLine(const Value& script,double t,double* lineStart){
   double acc=0; auto lines=script.at("lines").arr;
   for(size_t i=0;i<lines.size();i++){
-    double d=lineDur(lines[i].at("text").s());
+    double d=lineDur(lines[i]);
     if(t<acc+d){ if(lineStart)*lineStart=acc; return (int)i; }
     acc+=d;
   }
@@ -118,7 +118,7 @@ std::vector<ActionEvent> collectEvents(const Value& script){
         addAction(ev,a,speaker,cast,acc,(int)i,"rule",r.at("who").s("all"));
       }
     }
-    acc+=lineDur(text);
+    acc+=lineDur(l);
   }
   std::sort(ev.begin(),ev.end(),
             [](const ActionEvent&a,const ActionEvent&b){return a.start<b.start;});

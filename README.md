@@ -10,7 +10,8 @@ Software 3D renderer → ffmpeg pipe. Vendored header-only JSON parser.
 - `engine/animation.*` — time-based poses (bob/arm swing/face), camera sway
 - `engine/logic.*` — story logic: jump/walk/fall/spin/wave/sit/dance/shake/point/grow,
   per-line actions, reactions, rule triggers (see below)
-- `engine/audio.*` — built-in blip voice synth
+- `engine/audio.*` — Kokoro TTS voice (`voice/`) + blip synth fallback
+- `voice/` — Kokoro TTS setup/TTS: af_heart high-pitch (speed 1.15, pitch ×1.18)
 - `engine/engine.*` — render pipeline (ffmpeg pipe), create
 - `engine/avatars.*` — Roblox avatars: Open Cloud + public avatar/catalog APIs, core cast, character sheet
 - `engine/avatar_render.hpp` — shared outfit/accessory dressing for both renderers
@@ -41,8 +42,15 @@ Needs: C++17 compiler, CMake, ffmpeg, libpng, python3 (setup only).
 Scripts are JSON: title, set, cast, lines[{speaker,text}]. Sets in `sets/`, cast in
 `characters/cast.json`, saved creations in `library/` (reused automatically).
 
-Voice: built-in blip synth. Kokoro/Edge TTS optional external hook — generate a wav,
-mux over the mp4 with ffmpeg.
+Voice: **Kokoro TTS, high-pitch `af_heart`** (speed 1.15, pitch ×1.18). One-time
+setup downloads the models (~338 MB, git-ignored) into `voice/models/`:
+```sh
+sh voice/setup.sh
+./build/vic-lite voice check
+./build/vic-lite render examples/10sec-demo.json --out out/demo.mp4   # real voice, auto-synced
+./build/vic-lite render examples/demo.json --voice blip               # old blip synth
+```
+Without setup, renders fall back to blips with a warning. See `voice/README.md`.
 
 ## 🧍 Avatars (Roblox Open Cloud)
 Full R6 cast matching the reference sheet — all **33 sheet characters**

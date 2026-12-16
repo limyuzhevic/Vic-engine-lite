@@ -11,10 +11,17 @@
 
 namespace viclite {
 int renderCmd(const std::string& scriptPath,const std::string& out,int fps,
-              const std::string& quality,int threads,const std::string& renderer){
+              const std::string& quality,int threads,const std::string& renderer,
+              const VoiceOpts& voice){
   Value script=vjson::parse(readFile(scriptPath));
   fs::create_directories(fs::path(out).parent_path().empty()?".":fs::path(out).parent_path());
-  std::string wav=out+".wav"; writeBlipWav(script,wav);
+  std::string wav=out+".wav";
+  if(voice.mode=="kokoro"){
+    if(!writeKokoroWav(scriptPath,script,wav,voice)){
+      std::cout<<"⚠️ Kokoro voice not ready (sh voice/setup.sh) — blip voice fallback\n";
+      writeBlipWav(script,wav);
+    }
+  } else writeBlipWav(script,wav);
   std::string cmd="ffmpeg -y -f rawvideo -pix_fmt rgb24 -s "+std::to_string(W)+"x"+std::to_string(H)+
     " -r "+std::to_string(fps)+" -i - -i '"+wav+"' -c:v libx264 -pix_fmt yuv420p -crf 20 -preset veryfast -c:a aac -shortest '"+out+"' 2>/dev/null";
   FILE* ff=popen(cmd.c_str(),"w"); if(!ff){std::cerr<<"ffmpeg not found\n";return 1;}

@@ -233,4 +233,24 @@ PYEOF
 rm -rf "$FIX"
 echo "vicbots ok"
 
+# voice/: Kokoro TTS high-pitch af_heart (models/venv/cache git-ignored)
+for f in voice/setup.sh voice/kokoro_tts.py voice/requirements.txt voice/README.md; do
+  test -f "$f" || { echo "missing $f"; exit 1; }
+done
+grep -q "af_heart" voice/kokoro_tts.py && grep -q "1.18" voice/kokoro_tts.py
+grep -q "voice/models/" .gitignore && grep -q "voice/.venv/" .gitignore && grep -q "voice/cache/" .gitignore
+grep -q "kokoro" src/main.cpp && grep -q "writeKokoroWav" engine/audio.cpp
+if ./build/vic-lite voice check > /tmp/vic-voice.txt; then
+  grep -q "Kokoro ready" /tmp/vic-voice.txt
+  ./build/vic-lite render examples/10sec-demo.json --out out/kokoro-test.mp4 > /tmp/vic-kokoro.txt
+  grep -q "Kokoro af_heart" /tmp/vic-kokoro.txt
+  FPS=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 out/kokoro-test.mp4)
+  test "$FPS" = "30/1"
+  python3 -c "import json;d=json.load(open('out/kokoro-test.mp4.wav.timing.json'));assert d['voice']=='af_heart' and len(d['lines'])==4 and all(l['voice_dur']>0 for l in d['lines'])"
+  echo "kokoro voice ok"
+else
+  echo "kokoro not set up (sh voice/setup.sh) — blip fallback only"
+fi
+./build/vic-lite render examples/demo.json --out out/blip-test.mp4 --voice blip >/dev/null
+
 echo "ALL TESTS PASSED"

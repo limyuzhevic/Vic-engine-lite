@@ -1,6 +1,7 @@
 // Vic Engine Lite — C++17 only. Thin CLI; engine lives in engine/
 // (core / renderer / animation / audio). Default render: 30fps.
 #include "../engine/engine.hpp"
+#include "../engine/audio.hpp"
 #include "../engine/avatars.hpp"
 #include "../engine/viccpp.hpp"
 #include "../engine/templates.hpp"
@@ -16,6 +17,8 @@ int main(int argc, char** argv) {
     std::cout << "Vic Engine Lite (C++17, 30fps default)\n"
       "  vic-lite render <script.json> [--out out.mp4] [--fps 30]\n"
       "      [--quality fast|balanced|high|ultra] [--threads N] [--renderer viccpp|old]\n"
+      "      [--voice kokoro|blip] [--voice-name af_heart] [--voice-speed 1.15] [--voice-pitch 1.18]\n"
+      "  vic-lite voice check|say \"<text>\" [out.wav]  Kokoro high-pitch voice (voice/)\n"
       "  vic-lite bench <script.json> [--frames 90]  VicCpp vs old renderer\n"
       "  vic-lite create <character|creature|set> <name> \"<description>\"\n"
       "  vic-lite avatars [--offline] [--no-download] [--sheet library/character-sheet.png]\n"
@@ -34,12 +37,13 @@ int main(int argc, char** argv) {
       "  vic-lite create-template <name> \"<desc>\" [--force]  AI-create + save template\n"
       "  vic-lite templates-sheet [--out f.png]   contact sheet of all templates\n"
       "  vic-lite vicbots check|fix|summary [--root dir] [--json]  tiny helper bots\n"
-      "Voice: blip synth built in. Kokoro/Edge optional: generate wav externally, mux with ffmpeg.\n";
+      "Voice: Kokoro TTS af_heart high-pitch (sh voice/setup.sh once), blip fallback.\n";
     return 0;
   }
   try {
     if (args[0] == "render") {
       std::string out = "out/video.mp4", quality = "balanced", renderer = "viccpp";
+      viclite::VoiceOpts voice;
       int fps = viclite::FPS, threads = 0;
       for (size_t i = 2; i + 1 < args.size(); i++) {
         if (args[i] == "--out") out = args[i + 1];
@@ -47,10 +51,17 @@ int main(int argc, char** argv) {
         if (args[i] == "--quality") quality = args[i + 1];
         if (args[i] == "--threads") threads = std::stoi(args[i + 1]);
         if (args[i] == "--renderer") renderer = args[i + 1];
+        if (args[i] == "--voice") voice.mode = args[i + 1];
+        if (args[i] == "--voice-name") voice.name = args[i + 1];
+        if (args[i] == "--voice-speed") voice.speed = std::stod(args[i + 1]);
+        if (args[i] == "--voice-pitch") voice.pitch = std::stod(args[i + 1]);
       }
       if (fps < 1 || fps > 120) { std::cerr << "fps must be 1-120\n"; return 1; }
-      return viclite::renderCmd(args[1], out, fps, quality, threads, renderer);
+      return viclite::renderCmd(args[1], out, fps, quality, threads, renderer, voice);
     }
+    if (args[0] == "voice" && args.size() >= 2)
+      return viclite::voiceCmd(args[1], args.size() >= 3 ? args[2] : "",
+                               args.size() >= 4 ? args[3] : "");
     if (args[0] == "bench" && args.size() >= 2) {
       int frames = 90;
       for (size_t i = 2; i + 1 < args.size(); i++)

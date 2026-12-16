@@ -56,9 +56,13 @@ double lineDur(const std::string& text) {
   for (char c : text) if (c == ' ') words++;
   return std::max(1.6, words * 0.42 + 0.5);
 }
+double lineDur(const Value& line) {
+  double d = line.at("dur").n();
+  return d > 0 ? d : lineDur(line.at("text").s());
+}
 double totalDur(const Value& script) {
   double d = 0.6;
-  for (auto& l : script.at("lines").arr) d += lineDur(l.at("text").s());
+  for (auto& l : script.at("lines").arr) d += lineDur(l);
   return d;
 }
 std::vector<std::string> wrap(const std::string& s, size_t mx) {

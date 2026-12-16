@@ -55,7 +55,8 @@ Quality presets: `fast` (no shadows) · `balanced` (default) · `high`
 `--threads N`, `--renderer old` (legacy painter, fallback only).
 `./build/vic-lite bench examples/jump-demo.json --frames 90` benchmarks VicCpp.
 
-Voice is a built-in blip synth. For real voice (Kokoro/Edge), generate a
+Voice is Kokoro TTS high-pitch af_heart (voice/, `sh voice/setup.sh` once;
+render auto-syncs line durations to the real voice, blip fallback if not set up). For other TTS, generate a
 wav externally and mux it over the mp4 with ffmpeg.
 
 ## 3. Making a video (the main workflow)
@@ -190,7 +191,8 @@ never break. **Never add an API key to vicfet.**
 | `engine/renderer.*` | old painter renderer (`--renderer old`) |
 | `engine/logic.*` | actions/reactions/rule triggers, deterministic `stateAt(t)` |
 | `engine/animation.*` | poses (bob, arm swing, face), camera sway |
-| `engine/audio.*` | blip voice synth |
+| `engine/audio.*` | Kokoro voice + blip fallback |
+| `voice/` | Kokoro TTS setup/models/cache (git-ignored), af_heart pitch ×1.18 |
 | `engine/engine.*` | render pipeline (ffmpeg pipe), `create` |
 | `engine/r6.*` + `r6_mesh.hpp` | real R6 rig/mesh, clothing textures (libpng) |
 | `engine/avatars.*`, `avatar_render.hpp` | cast building, outfit/accessory dressing |

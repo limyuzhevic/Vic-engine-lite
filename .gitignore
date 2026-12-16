@@ -17,3 +17,7 @@ library/templates-sheet.png
 assets.zip
 __pycache__/
 *.tmp
+# Kokoro voice models/venv/cache — download via sh voice/setup.sh
+voice/models/
+voice/.venv/
+voice/cache/
